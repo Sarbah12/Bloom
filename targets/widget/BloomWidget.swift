@@ -218,7 +218,7 @@ struct BloomWidgetView: View {
     }
     .containerBackground(for: .widget) {
       if family == .systemSmall || family == .systemMedium {
-        LinearGradient(colors: [Color.heroStart, Color.heroEnd], startPoint: .topLeading, endPoint: .bottomTrailing)
+        Color.heroStart
       } else {
         Color.clear
       }

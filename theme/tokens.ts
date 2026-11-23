@@ -6,7 +6,7 @@
  * rebrand or a contrast fix is a change in one file.
  *
  * Direction: soft and feminine — blush whites, a raspberry-mauve brand colour,
- * deep berry-to-rose gradient hero cards for the one number that matters,
+ * flat deep berry hero cards for the one number that matters (no gradients),
  * blush tints for supporting data, generous radii and floating surfaces.
  * Cycle phases use pastel rose, sage, peach and lilac, distinct enough from
  * the brand colour for the calendar to read at a glance.
@@ -42,12 +42,12 @@ export interface Colors {
   onPrimary: string;
   primarySoft: string;
   onPrimarySoft: string;
-  /** Deep gradient for hero cards and the active tab: [start, end]. */
+  /** Hero cards use heroStart as a solid fill; heroEnd is an accent (e.g. welcome waves). */
   heroStart: string;
   heroEnd: string;
   onHero: string;
   onHeroMuted: string;
-  /** Soft lavender gradient for supporting cards: [start, end]. */
+  /** Supporting cards use tintStart as a solid fill. */
   tintStart: string;
   tintEnd: string;
   focus: string;
@@ -96,7 +96,7 @@ export const lightColors: Colors = {
   dangerSoft: '#FDE7E4',
   onDangerSoft: '#8F1B12',
   overlay: 'rgba(45, 26, 36, 0.45)',
-  shadow: '#5E1A43',
+  shadow: '#2D1A24',
   switchOff: '#E3D3DA',
   phase: {
     menstrual: { solid: '#C8365A', soft: '#FDE4E9', onSoft: '#8E1F3C', onSolid: '#FFFFFF' },
@@ -253,16 +253,16 @@ export const MIN_TOUCH = 48;
 
 export const elevation = {
   card: {
-    shadowOpacity: 0.06,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 2,
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 1,
   },
   raised: {
-    shadowOpacity: 0.16,
-    shadowRadius: 28,
-    shadowOffset: { width: 0, height: 12 },
-    elevation: 8,
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 3,
   },
 } as const;
 

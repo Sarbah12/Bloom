@@ -68,7 +68,7 @@ nav.site a[aria-current='page'], nav.site a:hover { color: var(--primary); }
   margin: 8px 0 32px;
   padding: 32px 28px;
   border-radius: 34px;
-  background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
+  background: var(--hero-start);
   color: var(--on-hero);
 }
 .hero .eyebrow { color: var(--on-hero-muted); }

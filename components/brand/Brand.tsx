@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
-import Svg, { Defs, G, LinearGradient, Path, Rect, Stop, Text as SvgText } from 'react-native-svg';
+import Svg, { G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/theme/theme';
@@ -35,13 +35,7 @@ export function BloomBadge({ size = 96 }: { size?: number }) {
       }}
     >
       <Svg width={size} height={size} viewBox="0 0 100 100" style={{ position: 'absolute' }}>
-        <Defs>
-          <LinearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor="#F27BA6" />
-            <Stop offset="1" stopColor="#A23B6D" />
-          </LinearGradient>
-        </Defs>
-        <Rect width="100" height="100" fill="url(#badge)" />
+        <Rect width="100" height="100" fill="#A23B6D" />
       </Svg>
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
         <BloomMark size={size * 0.68} color="#FFF7F0" leafColor="#FFD9E6" />

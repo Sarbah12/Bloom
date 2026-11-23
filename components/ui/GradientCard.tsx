@@ -1,13 +1,14 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTheme } from '@/theme/theme';
 
 /**
- * `hero`: the deep violet card that holds the one number that matters most on
- * a screen. Text inside uses `onHero` / `onHeroMuted`.
- * `tint`: a soft lavender card for supporting figures. Text uses `ink`.
+ * Flat feature card (no gradient, by design).
+ * `hero`: the solid deep berry card that holds the one number that matters
+ * most on a screen. Text inside uses `onHero` / `onHeroMuted`.
+ * `tint`: a soft blush card with a hairline border for supporting figures.
+ * Text uses `ink`.
  */
 export function GradientCard({
   variant = 'hero',
@@ -27,23 +28,29 @@ export function GradientCard({
   testID?: string;
 }) {
   const { colors, radii, space, elevation } = useTheme();
-  const stops = variant === 'hero' ? ([colors.heroStart, colors.heroEnd] as const) : ([colors.tintStart, colors.tintEnd] as const);
+  const hero = variant === 'hero';
 
   const body = (
-    <LinearGradient
-      colors={stops}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={[styles.fill, { borderRadius: radii.lg, padding: space.xl }]}
+    <View
+      style={[
+        styles.fill,
+        {
+          borderRadius: radii.lg,
+          padding: space.xl,
+          backgroundColor: hero ? colors.heroStart : colors.tintStart,
+          borderWidth: hero ? 0 : StyleSheet.hairlineWidth,
+          borderColor: colors.border,
+        },
+      ]}
     >
       {children}
-    </LinearGradient>
+    </View>
   );
 
   const frame: ViewStyle = {
     borderRadius: radii.lg,
     shadowColor: colors.shadow,
-    ...(variant === 'hero' ? elevation.raised : {}),
+    ...(hero ? elevation.card : {}),
   };
 
   if (!onPress) {

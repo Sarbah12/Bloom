@@ -17,7 +17,7 @@ mkdirSync(out, { recursive: true });
 
 /** Brand colours for icons. Icons carry no text, so contrast rules don't apply. */
 const ICON = {
-  gradient: ['#F27BA6', '#A23B6D'] as [string, string],
+  fill: '#A23B6D',
   cream: '#FFF7F0',
   leaf: '#FFD9E6',
   brand: '#A23B6D',
@@ -33,13 +33,13 @@ async function png(name: string, svg: string, size: number, opaque = false) {
 }
 
 console.log('icons:');
-// iOS / store icon: full-bleed gradient, no transparency allowed.
-await png('icon.png', markSvg({ size: 1024, mark: ICON.cream, leaf: ICON.leaf, background: ICON.gradient, scale: 0.56 }), 1024, true);
+// iOS / store icon: full-bleed solid colour, no transparency allowed.
+await png('icon.png', markSvg({ size: 1024, mark: ICON.cream, leaf: ICON.leaf, background: ICON.fill, scale: 0.56 }), 1024, true);
 // Android adaptive icon: the system crops to a circle/squircle, so keep the
 // artwork inside the central 66% safe zone.
 await png('android-icon-foreground.png', markSvg({ size: 1024, mark: ICON.cream, leaf: ICON.leaf, background: null, scale: 0.42 }), 1024);
-await png('android-icon-background.png', markSvg({ size: 1024, mark: 'none', leaf: 'none', background: ICON.gradient }), 1024);
+await png('android-icon-background.png', markSvg({ size: 1024, mark: 'none', leaf: 'none', background: ICON.fill }), 1024);
 await png('android-icon-monochrome.png', markSvg({ size: 1024, mark: '#000000', leaf: '#000000', background: null, scale: 0.42 }), 1024);
 // Splash: the mark alone on the blush background set in app.json.
 await png('splash-icon.png', markSvg({ size: 512, mark: ICON.brand, leaf: ICON.brandLeaf, background: null, scale: 0.9 }), 512);
-await png('favicon.png', markSvg({ size: 96, mark: ICON.cream, leaf: ICON.leaf, background: ICON.gradient, scale: 0.7 }), 96);
+await png('favicon.png', markSvg({ size: 96, mark: ICON.cream, leaf: ICON.leaf, background: ICON.fill, scale: 0.7 }), 96);
