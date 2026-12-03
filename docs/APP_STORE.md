@@ -6,9 +6,7 @@ App Group: `group.com.sarbah.bloom`. iPhone only. Minimum iOS 16.4.
 
 ## Before the first upload — blockers
 
-- [ ] **App name.** “Bloom” is almost certainly taken on the App Store. Pick a
-      unique store name, e.g. “Bloom: Period & Cycle Tracker” (the home-screen
-      name can stay “Bloom”).
+- [x] **App name:** “Bloom: Period & Cycle Tracker” (home-screen name “Bloom”). Listing text is in `docs/APP_STORE_LISTING.md`.
 - [x] **Privacy policy URL:** https://website-production-cc3c0a16.up.railway.app/privacy
       (version 2026-12, also linked in the app: Profile → Privacy policy).
       Have it reviewed by someone qualified in data-protection law before
