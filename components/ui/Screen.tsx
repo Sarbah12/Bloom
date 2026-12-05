@@ -55,7 +55,7 @@ export function Screen({
   const { colors, space, elevation, scheme } = useTheme();
   const insets = useSafeAreaInsets();
   const [keyboardUp, setKeyboardUp] = useState(false);
-  // iOS: lift the content by the keyboard's height above the bottom of the
+  // Lift the content by the keyboard's height above the bottom of the
   // display. Every screen, sheets included, reaches the bottom of the display.
   // (React Native's KeyboardAvoidingView measures the screen relative to its
   // sheet, not the display, so in a modal sheet it fell short by the sheet's
@@ -65,8 +65,16 @@ export function Screen({
   useEffect(() => {
     const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', (e) => {
       setKeyboardUp(true);
-      if (Platform.OS !== 'ios') return;
-      setKeyboardPad(Math.max(0, Math.round(Dimensions.get('screen').height - e.endCoordinates.screenY)));
+      if (Platform.OS === 'ios') {
+        setKeyboardPad(Math.max(0, Math.round(Dimensions.get('screen').height - e.endCoordinates.screenY)));
+      } else if (Platform.OS === 'android') {
+        // Edge-to-edge (Expo SDK 54) means adjustResize no longer shrinks the
+        // window, so the keyboard would cover the footer: lift by its height.
+        // The reported height can leave out the keyboard's suggestion strip;
+        // the distance from its top edge to the bottom of the screen doesn't.
+        const fromTop = Dimensions.get('screen').height - e.endCoordinates.screenY;
+        setKeyboardPad(Math.max(0, Math.round(Math.max(e.endCoordinates.height, fromTop))));
+      }
     });
     const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => {
       setKeyboardUp(false);

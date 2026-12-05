@@ -123,6 +123,7 @@
       "./plugins/with-local-notifications-only",
       "./plugins/with-min-pod-deployment-target",
       "./plugins/with-scene-lifecycle",
+      "./plugins/with-android-release-signing",
       "expo-router",
       "expo-font",
       "expo-secure-store",
