@@ -9,7 +9,7 @@ import { ListGroup, ListRow } from '@/components/ui/ListRow';
 import { supportsWidget } from '@/lib/widget';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
-import { PRIVACY_POLICY_URL, SUPPORT_URL } from '@/lib/content/links';
+import { CREDIT, PRIVACY_POLICY_URL, SUPPORT_URL } from '@/lib/content/links';
 import { MEDICAL_DISCLAIMER } from '@/lib/content/phases';
 import { useData } from '@/lib/data/store';
 import { useRestore } from '@/lib/data/useRestore';
@@ -257,6 +257,9 @@ export default function Profile() {
         ) : null}
         <ListRow icon="smartphone" title="Version" value={APP_VERSION} last />
       </ListGroup>
+      <Text variant="footnote" tone="muted" align="center" style={{ marginTop: space.lg }}>
+        {CREDIT}
+      </Text>
     </Screen>
   );
 }

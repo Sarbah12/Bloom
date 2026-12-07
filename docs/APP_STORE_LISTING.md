@@ -75,4 +75,5 @@ If you're worried about your health, talk to a doctor or pharmacist.
 
 - Category: Health & Fitness
 - Copyright: 2026 Accra Resource Center LBG
+- Credit (description, website): "A project of the Bloom Foundation, an initiative of Accra Resource Center LBG"
 - Review notes: see `docs/APP_STORE.md` section 5.
