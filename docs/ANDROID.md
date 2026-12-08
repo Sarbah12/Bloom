@@ -40,7 +40,7 @@ Before each Play upload, raise `android.versionCode` in `app.json`.
 
 ## Google Play
 
-1. Create the app in the Play Console (package `com.sarbah.bloom`) and turn
+1. Create the app in the Play Console (package `com.healthbloom.app`; the iPhone app stays `com.sarbah.bloom`) and turn
    on **Play App Signing** (the default): Google keeps the app signing key,
    your upload key only proves uploads are yours.
 2. Upload the AAB to **Internal testing** first.

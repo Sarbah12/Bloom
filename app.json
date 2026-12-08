@@ -92,7 +92,7 @@
       "appleTeamId": "3FPZL5YV7Z"
     },
     "android": {
-      "package": "com.sarbah.bloom",
+      "package": "com.healthbloom.app",
       "versionCode": 1,
       "allowBackup": false,
       "adaptiveIcon": {
