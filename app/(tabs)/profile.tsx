@@ -20,6 +20,7 @@ import { confirm, notify } from '@/lib/platform';
 import { biometricsAvailable, confirmIdentity } from '@/lib/security/AppLock';
 import { vaultIsDeviceSecure } from '@/lib/storage/vault';
 import { deleteCloudAccount, useSession } from '@/lib/supabase/auth';
+import { useLogOut } from '@/lib/supabase/useLogOut';
 import { cloudConfigured } from '@/lib/supabase/client';
 import { useTheme } from '@/theme/theme';
 
@@ -35,6 +36,7 @@ export default function Profile() {
   const { data, actions } = useData();
   const { space } = useTheme();
   const { session } = useSession();
+  const { logOut, loggingOut } = useLogOut();
   const [canLock, setCanLock] = useState(false);
   const prefs = data.preferences;
   const canUseHealth = healthAvailable();
@@ -228,6 +230,19 @@ export default function Profile() {
           />
         </View>
       </ListGroup>
+
+      {session ? (
+        <ListGroup title="Account">
+          <ListRow
+            icon="log-out"
+            title="Log out"
+            subtitle={session.user.email ? `Signed in as ${session.user.email}` : 'Your records stay on this phone'}
+            onPress={loggingOut ? undefined : logOut}
+            testID="profile-log-out"
+            last
+          />
+        </ListGroup>
+      ) : null}
 
       <ListGroup title="Your data">
         <ListRow icon="download" title="Export my data" subtitle="Save everything you've logged as a backup file" onPress={exportData} />

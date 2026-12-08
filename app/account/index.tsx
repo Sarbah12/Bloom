@@ -12,7 +12,8 @@ import { Text } from '@/components/ui/Text';
 import { useData } from '@/lib/data/store';
 import { formatDate } from '@/lib/format';
 import { confirm, notify } from '@/lib/platform';
-import { describeAuthError, MIN_PASSWORD, sendPasswordReset, signIn, signOut, signUp } from '@/lib/supabase/auth';
+import { describeAuthError, MIN_PASSWORD, sendPasswordReset, signIn, signUp } from '@/lib/supabase/auth';
+import { useLogOut } from '@/lib/supabase/useLogOut';
 import { cloudConfigured } from '@/lib/supabase/client';
 import { signInWithApple, signInWithGoogle } from '@/lib/supabase/social';
 import { recordConsent } from '@/lib/supabase/sync';
@@ -28,6 +29,7 @@ export default function Account() {
   const { session, status, error, run, lastSyncedAt } = useCloudSync();
   const { data, actions } = useData();
   const { space } = useTheme();
+  const { logOut, loggingOut } = useLogOut();
   const reason: Reason = useLocalSearchParams<{ for?: string }>().for === 'partner' ? 'partner' : 'backup';
 
   // Came here to link a partner: once signed in, go straight back to it.
@@ -105,9 +107,9 @@ export default function Account() {
         </View>
       ) : null}
 
-      <Button label="Sign out" variant="secondary" fullWidth onPress={() => signOut()} />
+      <Button label="Log out" icon="log-out" variant="secondary" fullWidth loading={loggingOut} onPress={logOut} testID="account-log-out" />
       <Text variant="footnote" tone="muted" align="center" style={{ marginTop: space.md }}>
-        Signing out keeps everything on this phone. To delete your account and backup, use Delete all my data in Profile.
+        Logging out keeps everything on this phone. To delete your account and backup, use Delete all my data in Profile.
       </Text>
     </Screen>
   );
