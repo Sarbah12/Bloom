@@ -1,5 +1,5 @@
 FROM caddy:2.11.8-alpine
 COPY Caddyfile /etc/caddy/Caddyfile
-COPY *.html mark.svg favicon.png /srv/
+COPY *.html robots.txt sitemap.xml mark.svg favicon.png /srv/
 COPY css /srv/css
 COPY fonts /srv/fonts

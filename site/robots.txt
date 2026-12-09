@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://website-production-cc3c0a16.up.railway.app/sitemap.xml
