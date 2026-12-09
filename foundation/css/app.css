@@ -35,3 +35,18 @@
   .promise div { border-right: 0; border-bottom: 1px solid var(--line); }
   .promise div:last-child { border-bottom: 0; }
 }
+
+/* Bloom app page motion: the phone floats and its cycle ring draws in */
+@property --fill { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@keyframes ring-fill { from { --fill: 0%; } to { --fill: 18%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .phone { animation: pop .9s cubic-bezier(.2, .7, .2, 1) .2s both, float 7s ease-in-out 1.2s infinite; }
+  .screen .ring { background: conic-gradient(var(--accent) 0 var(--fill), #f6c5dc var(--fill) 50%, var(--line) 50% 100%); animation: ring-fill 1.6s cubic-bezier(.2, .7, .2, 1) .8s both; }
+  .screen .row, .screen .btn { animation: rise .6s ease both; }
+  .screen .row:nth-of-type(1) { animation-delay: 1s; }
+  .screen .row:nth-of-type(2) { animation-delay: 1.12s; }
+  .screen .row:nth-of-type(3) { animation-delay: 1.24s; }
+  .screen .btn { animation-delay: 1.4s; }
+  .app-hero .status::before { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px var(--blush); } 50% { box-shadow: 0 0 0 8px rgba(251, 230, 240, .4); } }
+}
