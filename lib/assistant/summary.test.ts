@@ -23,13 +23,26 @@ function sample(): AppData {
     updatedAt: stamp,
   }));
   data.days = {
-    '2026-10-25': day('2026-10-25', { flow: 'heavy', symptoms: ['cramps', 'bloating'], moods: ['irritable'], pain: 3, note: 'secret note' }),
+    '2026-10-25': day('2026-10-25', {
+      flow: 'heavy',
+      symptoms: ['cramps', 'bloating'],
+      moods: ['irritable'],
+      pain: 3,
+      note: 'secret note',
+    }),
     '2026-10-26': day('2026-10-26', { flow: 'medium', symptoms: ['cramps'], moods: ['irritable'], pain: 2 }),
     '2026-05-01': day('2026-05-01', { symptoms: ['headache'], moods: [] }),
   };
   data.journal = [{ id: 'j', date: '2026-10-26', title: 'Private', body: 'journal body', createdAt: stamp, updatedAt: stamp }];
   data.medications = [
-    { id: 'm', name: 'Brand X 400', kind: 'pain_relief', reminder: { enabled: false, hour: 8, minute: 0 }, createdAt: stamp, updatedAt: stamp },
+    {
+      id: 'm',
+      name: 'Brand X 400',
+      kind: 'pain_relief',
+      reminder: { enabled: false, hour: 8, minute: 0 },
+      createdAt: stamp,
+      updatedAt: stamp,
+    },
   ];
   return data;
 }

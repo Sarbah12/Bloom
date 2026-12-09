@@ -13,7 +13,12 @@ import type { AppData } from '../data/types.ts';
  */
 export const SUMMARY_WINDOW_DAYS = 90;
 
-const PHASE_NAMES = { menstrual: 'period', follicular: 'follicular phase', ovulatory: 'around ovulation (estimated)', luteal: 'luteal phase' } as const;
+const PHASE_NAMES = {
+  menstrual: 'period',
+  follicular: 'follicular phase',
+  ovulatory: 'around ovulation (estimated)',
+  luteal: 'luteal phase',
+} as const;
 
 function label<T extends { key: string; label: string }>(list: readonly T[], key: string): string {
   return list.find((x) => x.key === key)?.label ?? key;
@@ -58,7 +63,11 @@ export function buildCycleSummary(data: AppData, analysis: CycleAnalysis, today:
     }
     const n = analysis.nextPeriod;
     if (n) {
-      lines.push(n.isLate ? `Next period: ${n.daysLate} days later than estimated.` : `Next period estimated in ${n.daysUntil} days (window ${n.windowStart} to ${n.windowEnd}).`);
+      lines.push(
+        n.isLate
+          ? `Next period: ${n.daysLate} days later than estimated.`
+          : `Next period estimated in ${n.daysUntil} days (window ${n.windowStart} to ${n.windowEnd}).`,
+      );
     }
     if (analysis.notices.length) lines.push(`Bloom notices: ${analysis.notices.map((x) => x.title).join('; ')}`);
   }
@@ -66,15 +75,23 @@ export function buildCycleSummary(data: AppData, analysis: CycleAnalysis, today:
   const since = addDays(today, -SUMMARY_WINDOW_DAYS);
   const logs = Object.values(data.days).filter((d) => d.date >= since && d.date <= today);
   if (logs.length) {
-    const symptoms = topCounts(logs.flatMap((d) => d.symptoms), 8);
-    const moods = topCounts(logs.flatMap((d) => d.moods), 5);
+    const symptoms = topCounts(
+      logs.flatMap((d) => d.symptoms),
+      8,
+    );
+    const moods = topCounts(
+      logs.flatMap((d) => d.moods),
+      5,
+    );
     const pains = logs.map((d) => d.pain).filter((p): p is NonNullable<typeof p> => p != null);
     lines.push(`Check-ins in the last ${SUMMARY_WINDOW_DAYS} days: ${logs.length}`);
     if (symptoms.length) lines.push(`Symptoms logged (days): ${symptoms.map(([k, n]) => `${label(SYMPTOMS, k)} ${n}`).join(', ')}`);
     if (moods.length) lines.push(`Moods logged (days): ${moods.map(([k, n]) => `${label(MOODS, k)} ${n}`).join(', ')}`);
     if (pains.length) {
       const worst = Math.max(...pains);
-      lines.push(`Cramp strength: logged on ${pains.length} days, strongest "${PAIN_LEVELS.find((p) => p.value === worst)?.label ?? worst}"`);
+      lines.push(
+        `Cramp strength: logged on ${pains.length} days, strongest "${PAIN_LEVELS.find((p) => p.value === worst)?.label ?? worst}"`,
+      );
     }
     const heavy = logs.filter((d) => d.flow === 'heavy').length;
     if (heavy) lines.push(`Heavy-flow days: ${heavy}`);
