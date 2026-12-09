@@ -6,16 +6,20 @@
   <title>Page not found | Bloom Foundation</title>
   <meta name="description" content="This page could not be found.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#fdf3f8">
+  <meta name="theme-color" content="#fdf3f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f0f18" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/css/base.css">
+  <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css?v=4">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="frame">
   <header class="site">
     <a class="brand" href="/"><img src="/mark.svg" alt="" width="22" height="24">Bloom Foundation</a>
   </header>
-  <main>
+  <main id="main">
     <section class="page-hero" style="min-height:70vh">
       <p class="eyebrow">404</p>
       <h1>We can't find <em>that page</em></h1>

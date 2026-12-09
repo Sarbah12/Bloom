@@ -2,12 +2,13 @@
    Each page also loads its own stylesheet (css/<page>.css) for its own sections.
    Plum and pink from the Bloom app (theme/tokens.ts). Fonts are served from this
    site, so no visitor details go to a font provider. */
-@font-face { font-family: 'Inter'; src: url('../fonts/Inter-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Inter'; src: url('../fonts/Inter-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Inter'; src: url('../fonts/Inter-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/Inter-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 
 :root {
   --page: #f6f1f4;
+  --surface: #ffffff;
   --night: #1c0613;
   --deep: #3d0d2a;
   --glow: #c2367c;
@@ -22,7 +23,7 @@
   --shadow: 0 10px 30px -20px rgba(60, 12, 40, 0.18);
   /* Side space: backgrounds run edge to edge, content stays within ~1180px. */
   --gutter: max(64px, calc((100vw - 1180px) / 2));
-  color-scheme: light;
+  color-scheme: light dark;
 }
 
 * { box-sizing: border-box; }
@@ -37,9 +38,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--glow-bright); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 16px; background: #fff; padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--page); padding: 10px 14px; border-radius: 10px; font-weight: 600; z-index: 10; }
 img { max-width: 100%; }
 
 h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; margin: 0 0 16px; color: var(--ink); }
@@ -77,9 +78,9 @@ header nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(
 .cta { display: flex; gap: 8px; justify-content: flex-end; }
 
 .pill { display: inline-block; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
-.pill.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.pill.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .pill.solid { background: var(--ink); color: #fff; }
-.pill.pink { background: linear-gradient(180deg, var(--glow-bright), var(--accent)); color: #fff; box-shadow: 0 8px 20px -10px var(--accent); }
+.pill.pink { background: linear-gradient(180deg, var(--glow), #a8306c); color: #fff; box-shadow: 0 8px 20px -10px var(--accent); }
 .pill.big { font-size: 15px; padding: 12px 22px; }
 .pill:hover { filter: brightness(1.08); }
 
@@ -117,7 +118,7 @@ header nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .grid.two { grid-template-columns: repeat(2, 1fr); }
 .grid.four { grid-template-columns: repeat(4, 1fr); }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
 .card .dot { margin-bottom: 18px; }
 .card p { color: var(--ink-muted); font-size: 15px; }
 .card p:last-child { margin-bottom: 0; }
@@ -125,6 +126,8 @@ header nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(
 .dot { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; background: linear-gradient(180deg, var(--glow-bright), var(--accent)); color: #fff; font-size: 13px; flex: none; }
 .more { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
 .more:hover { text-decoration: underline; }
+/* Links inside running text are underlined, not shown by colour alone. */
+.note a, .prose a, .faq a, .ticks a, .disclaimer a, .policy a, .muted a { text-decoration: underline; text-underline-offset: 3px; }
 
 .ticks { list-style: none; padding: 0; margin: 0 0 20px; }
 .ticks li { position: relative; padding-left: 26px; margin-bottom: 8px; color: var(--ink-muted); }
@@ -256,4 +259,39 @@ footer.site { border-top: 1px solid var(--line); padding: 48px var(--gutter) 32p
     .grid > :nth-child(3n), .steps > :nth-child(3), .principles > :nth-child(3) { animation-range: entry 12% entry 67%; }
     .steps > :nth-child(4), .principles > :nth-child(4) { animation-range: entry 18% entry 73%; }
   }
+}
+
+/* ------------------------------------------------------------------ Dark mode
+   Follows the phone or computer setting. Colours checked for WCAG AA contrast. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #140a10;
+    --paper: #140a10;
+    --surface: #20131a;
+    --mist: #1a0f15;
+    --blush: #3a1a2b;
+    --ink: #f8eef3;
+    --ink-muted: #cdb6c2;
+    --accent: #f28dbd;
+    --line: #33222b;
+    --shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.7);
+  }
+  .card, .badge, .pill.ghost, .roles span, .partner-types > div, .principles > div, .topic, .details,
+  .org .badge-box, .promise, .faq-card, .jump a, .contact dl { background: var(--surface); }
+  .badge span { color: #1a0b13; }
+  .pill.solid { background: var(--ink); color: #1a0b13; }
+  .pill.pink { color: #fff; }
+  .step::before { background: var(--paper); }
+  .page-hero {
+    background:
+      radial-gradient(70% 70% at 50% 30%, rgba(194, 54, 124, 0.32) 0%, rgba(122, 37, 80, 0.18) 40%, rgba(20, 10, 16, 0) 72%),
+      linear-gradient(180deg, #1f0f18 0%, var(--paper) 100%);
+  }
+  .page-hero::before { background: radial-gradient(50% 50% at 50% 50%, rgba(194, 54, 124, 0.22), rgba(20, 10, 16, 0) 70%); }
+  .cta-box {
+    background:
+      radial-gradient(60% 140% at 100% 0%, rgba(194, 54, 124, 0.35) 0%, rgba(20, 10, 16, 0) 70%),
+      linear-gradient(135deg, #1f0f18, var(--blush));
+  }
+  .band.tint { background: var(--mist); }
 }

@@ -28,15 +28,15 @@
 .panel-q { margin: 0 0 14px 4px; font-size: 14px; color: var(--ink-muted); }
 .panel-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 12.5px; font-weight: 500; padding: 6px 11px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(180, 47, 114, 0.14); }
+.chip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 12.5px; font-weight: 500; padding: 6px 11px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px rgba(180, 47, 114, 0.14); }
 .chip span { color: var(--accent); font-size: 12px; }
 .chip:hover { background: var(--mist); }
 .send { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, var(--glow-bright), var(--accent)); color: #fff; text-decoration: none; font-size: 13px; box-shadow: 0 6px 16px -6px var(--accent); }
 
-.strip { position: relative; list-style: none; padding: 0; margin: 110px auto 10px; max-width: 980px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: #d9b3c6; }
+.strip { position: relative; list-style: none; padding: 0; margin: 110px auto 10px; max-width: 980px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: #9a5a7c; }
 .strip li { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 .strip span { font-size: 24px; }
-.strip img { opacity: 0.5; }
+.strip img { opacity: 0.8; }
 
 .intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; padding: 90px var(--gutter) 50px; }
 .intro h2 { font-size: clamp(32px, 4vw, 50px); }
@@ -61,7 +61,7 @@
 }
 .app-teaser p { color: var(--ink-muted); max-width: 520px; }
 .app-teaser .pill { background: var(--ink); color: #fff; }
-.app-teaser .mark { width: 180px; height: 180px; border-radius: 40px; display: grid; place-items: center; background: #fff; box-shadow: var(--shadow), inset 0 0 0 1px var(--line); }
+.app-teaser .mark { width: 180px; height: 180px; border-radius: 40px; display: grid; place-items: center; background: var(--surface); box-shadow: var(--shadow), inset 0 0 0 1px var(--line); }
 
 @media (max-width: 760px) {
   .hero { padding: 165px 18px 50px; }
@@ -84,7 +84,7 @@
   .hero > .lead { animation-delay: .18s; }
   .hero > .panel { animation: pop .9s cubic-bezier(.2, .7, .2, 1) .3s both; }
   .hero > .strip { animation-delay: .45s; }
-  .hero h1 em { display: inline-block; background: linear-gradient(90deg, var(--accent), var(--glow-bright), var(--accent)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out infinite; }
+  .hero h1 em { display: inline-block; background: linear-gradient(90deg, var(--accent), var(--glow), var(--accent)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out infinite; }
   @keyframes sheen { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
   /* Breathing glow and falling light streaks */
@@ -116,4 +116,27 @@
     .stat:nth-child(2) { animation-range: entry 10% entry 65%; }
     .stat strong { animation: pop linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
   }
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero {
+    background:
+      radial-gradient(60% 45% at 50% 46%, rgba(194, 54, 124, 0.22) 0%, rgba(20, 10, 16, 0) 70%),
+      radial-gradient(120% 60% at 50% 38%, rgba(194, 54, 124, 0.38) 0%, rgba(122, 37, 80, 0.25) 32%, rgba(20, 10, 16, 0) 62%),
+      linear-gradient(180deg, #1f0f18 0%, #2a1220 30%, var(--paper) 78%);
+  }
+  .hero::before { background: radial-gradient(50% 50% at 50% 50%, rgba(194, 54, 124, 0.3), rgba(20, 10, 16, 0) 70%); }
+  .streaks i { background: linear-gradient(180deg, rgba(242, 141, 189, 0), rgba(242, 141, 189, 0.25), rgba(242, 141, 189, 0)); }
+  .panel { background: rgba(32, 19, 26, 0.85); box-shadow: inset 0 0 0 1px var(--line), 0 24px 60px -28px rgba(0, 0, 0, 0.7); }
+  .chip { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .chip:hover { background: var(--blush); }
+  .strip { color: #c08aa6; }
+  .hero h1 em { background-image: linear-gradient(90deg, var(--accent), #ffc2de, var(--accent)); }
+  .app-teaser {
+    background:
+      radial-gradient(60% 140% at 100% 100%, rgba(194, 54, 124, 0.35) 0%, rgba(20, 10, 16, 0) 70%),
+      linear-gradient(135deg, var(--surface), #1f0f18 45%, var(--blush));
+  }
+  .app-teaser .pill { background: var(--ink); color: #1a0b13; }
+  .app-teaser .mark { background: var(--surface); }
 }

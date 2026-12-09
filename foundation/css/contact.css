@@ -1,12 +1,12 @@
 /* Contact page: topic cards that open an email, details, what to include. */
 .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.topic { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 18px; background: #fff; border: 1px solid var(--line); text-decoration: none; box-shadow: var(--shadow); transition: transform .2s ease; }
+.topic { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; box-shadow: var(--shadow); transition: transform .2s ease; }
 .topic:hover { transform: translateY(-2px); }
 .topic strong { font-size: 17px; letter-spacing: -0.01em; }
 .topic span { color: var(--ink-muted); font-size: 14.5px; }
 .topic em { font-style: normal; color: var(--accent); font-weight: 600; font-size: 14px; margin-top: 6px; }
 
-.details { display: grid; grid-template-columns: auto 1fr; gap: 16px 28px; padding: 30px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); margin: 0; }
+.details { display: grid; grid-template-columns: auto 1fr; gap: 16px 28px; padding: 30px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); margin: 0; }
 .details dt { color: var(--ink-muted); font-size: 14px; }
 .details dd { margin: 0; font-weight: 600; word-break: break-word; }
 .details dd a { color: var(--accent); }

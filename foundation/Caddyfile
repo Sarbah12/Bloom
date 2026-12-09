@@ -5,7 +5,12 @@
 }
 :{$PORT:8080} {
 	root * /srv
-	encode gzip
+	encode zstd gzip
+	# Fonts, styles and images change rarely; pages are always checked for updates.
+	@assets path /fonts/* /css/* *.svg *.png
+	header @assets Cache-Control "public, max-age=604800"
+	@pages path / *.html /about /work /app /get-involved /contact /privacy
+	header @pages Cache-Control "public, max-age=0, must-revalidate"
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options nosniff

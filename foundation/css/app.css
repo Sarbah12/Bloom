@@ -9,16 +9,16 @@
 .screen { height: 100%; border-radius: 34px; overflow: hidden; background: var(--mist); padding: 40px 16px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; }
 .screen .hello { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .screen .ring { align-self: center; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: conic-gradient(var(--accent) 0 18%, #f6c5dc 18% 50%, var(--line) 50% 100%); }
-.screen .ring div { width: 118px; height: 118px; border-radius: 50%; background: #fff; display: grid; place-content: center; }
+.screen .ring div { width: 118px; height: 118px; border-radius: 50%; background: var(--surface); display: grid; place-content: center; }
 .screen .ring b { font-size: 30px; letter-spacing: -0.03em; line-height: 1; }
 .screen .ring small { color: var(--ink-muted); }
-.screen .row { background: #fff; border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
+.screen .row { background: var(--surface); border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
 .screen .row span { color: var(--ink-muted); }
 .screen .btn { margin-top: auto; text-align: center; background: var(--ink); color: #fff; border-radius: 999px; padding: 11px; font-weight: 600; }
 
 .features .card h3 { display: flex; align-items: center; gap: 12px; }
 
-.promise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; }
+.promise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); }
 .promise div { padding: 30px; border-right: 1px solid var(--line); }
 .promise div:last-child { border-right: 0; }
 .promise strong { display: block; font-size: 40px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 10px; }
@@ -49,4 +49,13 @@
   .screen .btn { animation-delay: 1.4s; }
   .app-hero .status::before { animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px var(--blush); } 50% { box-shadow: 0 0 0 8px rgba(251, 230, 240, .4); } }
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-hero { background: radial-gradient(60% 80% at 80% 40%, rgba(194, 54, 124, 0.35) 0%, rgba(20, 10, 16, 0) 70%), linear-gradient(180deg, #1f0f18, var(--paper)); }
+  .phone { background: #000; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--line); }
+  .screen .ring div, .screen .row { background: var(--surface); }
+  .screen .ring { background: conic-gradient(var(--accent) 0 var(--fill, 18%), #6b2c4b var(--fill, 18%) 50%, var(--line) 50% 100%); }
+  .screen .btn { background: var(--ink); color: #1a0b13; }
+  .promise { background: var(--surface); }
 }
