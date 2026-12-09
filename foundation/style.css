@@ -204,6 +204,27 @@ header nav a:hover { opacity: 1; }
 footer.site { padding: 26px 64px 34px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 footer.site p { margin: 0; }
 
+/* Light hero: white sky with a soft pink glow. Delete this block for the dark version. */
+header.site { color: var(--ink); }
+.brand img { filter: none; }
+.pill.dark { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.pill.light { background: var(--ink); color: #fff; }
+.hero {
+  color: var(--ink);
+  background:
+    radial-gradient(60% 45% at 50% 46%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(120% 60% at 50% 38%, rgba(240, 150, 194, 0.55) 0%, rgba(246, 196, 221, 0.4) 32%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #fdf3f8 0%, #fbe6f0 30%, #fff 78%);
+}
+.stars { opacity: 0.55; filter: invert(48%) sepia(60%) saturate(900%) hue-rotate(290deg); }
+.streaks i { background: linear-gradient(180deg, rgba(194, 54, 124, 0), rgba(194, 54, 124, 0.18), rgba(194, 54, 124, 0)); }
+.badge { background: rgba(255, 255, 255, 0.8); box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px -8px rgba(120, 20, 72, 0.3); color: var(--ink); }
+.badge span { background: var(--accent); color: #fff; }
+.hero h1 { text-shadow: none; }
+.hero h1 em { color: var(--accent); }
+.lead { color: var(--ink-muted); }
+.panel { background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 0 1px var(--line), 0 24px 60px -28px rgba(120, 20, 72, 0.35); }
+
 @media (max-width: 960px) {
   header nav { display: none; }
   header.site { grid-template-columns: 1fr auto; }
