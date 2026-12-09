@@ -1,0 +1,18 @@
+/* Get involved page: ways in, what partnership looks like, volunteer roles, giving. */
+.ways .card { position: relative; overflow: hidden; }
+.ways .card .pill { align-self: flex-start; margin-top: 18px; }
+.ways .card::after { content: ''; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--blush); opacity: .7; }
+.ways .card > * { position: relative; z-index: 1; }
+
+.partner-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.partner-types div { padding: 22px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.partner-types p { color: var(--ink-muted); font-size: 14.5px; margin: 0; }
+
+.roles { display: flex; gap: 8px; flex-wrap: wrap; }
+.roles span { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 500; font-size: 14px; }
+
+.give { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.give .card { background: var(--mist); box-shadow: none; }
+
+@media (max-width: 1020px) { .partner-types { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .partner-types, .give { grid-template-columns: 1fr; } }

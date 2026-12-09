@@ -15,7 +15,7 @@
 		Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 		-Server
 	}
-	# /privacy and /support work without .html
+	# /about, /work etc. work without .html
 	try_files {path} {path}.html
 	file_server
 	log {

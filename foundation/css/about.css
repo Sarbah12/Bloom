@@ -1,0 +1,27 @@
+/* About page: story, mission and vision, values, how we work, organisation. */
+.mv { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.mv .card { padding: 34px; }
+.mv .card h3 { font-size: 26px; }
+.mv .card p { font-size: 17px; }
+.mv .card.dark { background: linear-gradient(135deg, var(--deep), var(--glow)); border: 0; }
+.mv .card.dark h3, .mv .card.dark .eyebrow { color: #fff; }
+.mv .card.dark p { color: rgba(255, 255, 255, 0.88); }
+
+.values .card h3 { display: flex; align-items: center; gap: 12px; }
+
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step { position: relative; padding-top: 22px; border-top: 2px solid var(--line); }
+.step::before { counter-increment: step; content: '0' counter(step); position: absolute; top: -13px; left: 0; background: var(--paper); padding-right: 10px; font-weight: 600; font-size: 14px; color: var(--accent); }
+.step p { color: var(--ink-muted); font-size: 15px; margin: 0; }
+
+.org { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 34px; border-radius: 20px; border: 1px solid var(--line); background: var(--mist); }
+.org .badge-box { width: 92px; height: 92px; border-radius: 24px; display: grid; place-items: center; background: #fff; box-shadow: var(--shadow); }
+.org p { color: var(--ink-muted); margin: 0; }
+.org h3 { margin-bottom: 8px; }
+
+@media (max-width: 1020px) { .steps { grid-template-columns: repeat(2, 1fr); row-gap: 34px; } }
+@media (max-width: 760px) {
+  .mv { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .org { grid-template-columns: 1fr; }
+}
