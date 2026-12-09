@@ -1,7 +1,7 @@
 import Feather from '@expo/vector-icons/Feather';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BloomBadge, Wordmark, WaveFooter } from '@/components/brand/Brand';
@@ -20,6 +20,8 @@ import { useData } from '@/lib/data/store';
 import { useRestore } from '@/lib/data/useRestore';
 import { useToday } from '@/lib/data/today';
 import { formatDate } from '@/lib/format';
+import { cloudConfigured } from '@/lib/supabase/client';
+import { MIN_TOUCH } from '@/theme/tokens';
 import { useTheme } from '@/theme/theme';
 
 const STEPS = ['welcome', 'period', 'cycle', 'goals', 'privacy'] as const;
@@ -115,7 +117,7 @@ export default function Onboarding() {
           ))}
           <View style={{ alignItems: 'center', marginTop: space.sm }}>
             <Button
-              label="New phone? Restore a backup"
+              label="Restore from a backup file"
               variant="ghost"
               icon="upload"
               onPress={async () => {
@@ -124,8 +126,25 @@ export default function Onboarding() {
             />
           </View>
         </ScrollView>
-        <WaveFooter>
+        <WaveFooter height={cloudConfigured ? 250 : 220}>
           <Button label="Get started" size="lg" variant="inverse" arrow fullWidth onPress={() => go(1)} />
+          {cloudConfigured ? (
+            <Pressable
+              onPress={() => router.push('/account?for=login')}
+              accessibilityRole="button"
+              accessibilityLabel="Already have an account? Log in"
+              accessibilityHint="Skips the setup questions and brings back your backed-up history"
+              style={{ minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', marginTop: space.sm }}
+              testID="onboarding-log-in"
+            >
+              <Text variant="callout" color={colors.onHeroMuted}>
+                Already have an account?{' '}
+                <Text variant="callout" color={colors.onHero} style={{ fontWeight: '700', textDecorationLine: 'underline' }}>
+                  Log in
+                </Text>
+              </Text>
+            </Pressable>
+          ) : null}
         </WaveFooter>
       </View>
     );

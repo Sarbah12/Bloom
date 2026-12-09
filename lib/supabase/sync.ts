@@ -448,3 +448,9 @@ export async function syncNow(local: AppData, userId: string, today: ISODate): P
 export async function recordConsent(purpose: 'cloud_backup' | 'ai_assistant' | 'product_analytics', granted: boolean): Promise<void> {
   await check(client().from('user_consents').insert({ purpose, granted, policy_version: POLICY_VERSION }));
 }
+
+/** Whether this account's latest choice was to back up (used when logging in on a new phone). */
+export async function backupWasTurnedOn(): Promise<boolean> {
+  const { data } = await check(client().from('current_consents').select('granted').eq('purpose', 'cloud_backup').maybeSingle());
+  return !!(data as { granted?: boolean } | null)?.granted;
+}

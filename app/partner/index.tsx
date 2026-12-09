@@ -51,10 +51,7 @@ export default function Partner() {
           title="Share with your partner"
           body="Let someone you trust see when your period is coming and how to support you. You both need a Bloom account so the link stays private."
           action={
-            <Button
-              label="Sign in or create an account"
-              onPress={() => router.push({ pathname: '/account', params: { for: 'partner' } })}
-            />
+            <Button label="Log in or create an account" onPress={() => router.push({ pathname: '/account', params: { for: 'partner' } })} />
           }
         />
       </Screen>
@@ -81,7 +78,7 @@ export default function Partner() {
 
   const shareCode = (c: string) =>
     Share.share({
-      message: `I’d like to share my cycle with you on Bloom. Install Bloom, sign in, then go to Profile → Partner and enter this code: ${c}\n(It works once, for 24 hours.)`,
+      message: `I’d like to share my cycle with you on Bloom. Install Bloom, log in, then go to Profile → Partner and enter this code: ${c}\n(It works once, for 24 hours.)`,
     });
 
   const accept = () =>

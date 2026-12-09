@@ -38,7 +38,7 @@ function requireClient() {
 export function describeAuthError(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
   if (/invalid login credentials/i.test(message)) return 'That email and password don’t match an account.';
-  if (/already registered|already exists/i.test(message)) return 'An account with this email already exists. Try signing in.';
+  if (/already registered|already exists/i.test(message)) return 'An account with this email already exists. Try logging in.';
   if (/email not confirmed/i.test(message)) return 'Please confirm your email first — check your inbox for a link.';
   if (/password/i.test(message) && /(short|least|weak)/i.test(message)) return 'Choose a longer password — at least 10 characters.';
   if (/network|fetch/i.test(message)) return 'Couldn’t reach the server. Check your connection and try again.';

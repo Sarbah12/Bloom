@@ -192,7 +192,7 @@ export default function Profile() {
         <ListRow
           icon="cloud"
           title="Account & backup"
-          value={!cloudConfigured ? 'Unavailable' : session ? (data.consents.cloudBackup ? 'Backing up' : 'Signed in') : 'Off'}
+          value={!cloudConfigured ? 'Unavailable' : session ? (data.consents.cloudBackup ? 'Backing up' : 'Logged in') : 'Off'}
           onPress={() => router.push('/account')}
           last
         />
@@ -243,9 +243,20 @@ export default function Profile() {
           <ListRow
             icon="log-out"
             title="Log out"
-            subtitle={session.user.email ? `Signed in as ${session.user.email}` : 'Your records stay on this phone'}
+            subtitle={session.user.email ? `Logged in as ${session.user.email}` : 'Your records stay on this phone'}
             onPress={loggingOut ? undefined : logOut}
             testID="profile-log-out"
+            last
+          />
+        </ListGroup>
+      ) : cloudConfigured ? (
+        <ListGroup title="Account">
+          <ListRow
+            icon="log-in"
+            title="Log in"
+            subtitle="Back up your history and link a partner"
+            onPress={() => router.push('/account')}
+            testID="profile-log-in"
             last
           />
         </ListGroup>

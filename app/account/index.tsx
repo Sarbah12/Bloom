@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Segmented, TextField } from '@/components/ui/Controls';
@@ -18,24 +18,70 @@ import { cloudConfigured } from '@/lib/supabase/client';
 import { signInWithApple, signInWithGoogle } from '@/lib/supabase/social';
 import { recordConsent } from '@/lib/supabase/sync';
 import { useCloudSync } from '@/lib/supabase/useCloudSync';
+import { useWelcomeBack } from '@/lib/supabase/useWelcomeBack';
 import { useTheme } from '@/theme/theme';
 
 type Mode = 'sign-in' | 'sign-up' | 'reset';
 
-/** Why the screen was opened: plain account and backup, or to link a partner. */
-type Reason = 'backup' | 'partner';
+/** Why the screen was opened: account and backup, to link a partner, or to log in from the welcome screen. */
+type Reason = 'backup' | 'partner' | 'login';
+
+function reasonFrom(param: string | undefined): Reason {
+  return param === 'partner' || param === 'login' ? param : 'backup';
+}
 
 export default function Account() {
   const { session, status, error, run, lastSyncedAt } = useCloudSync();
   const { data, actions } = useData();
-  const { space } = useTheme();
+  const { space, colors } = useTheme();
   const { logOut, loggingOut } = useLogOut();
-  const reason: Reason = useLocalSearchParams<{ for?: string }>().for === 'partner' ? 'partner' : 'backup';
+  const reason = reasonFrom(useLocalSearchParams<{ for?: string }>().for);
+  const welcomeBack = useWelcomeBack();
+  const [restoring, setRestoring] = useState(false);
+  const welcomed = useRef(false);
 
   // Came here to link a partner: once signed in, go straight back to it.
   useEffect(() => {
     if (session && reason === 'partner' && router.canGoBack()) router.back();
   }, [session, reason]);
+
+  // Logged in from the welcome screen: skip the setup questions, bring back
+  // the backup if there is one, and go straight into the app.
+  useEffect(() => {
+    if (!session || reason !== 'login' || welcomed.current) return;
+    welcomed.current = true;
+    setRestoring(true);
+    welcomeBack(session.user.id).then((result) => {
+      router.replace('/(tabs)');
+      if (result.restored) notify('Welcome back', 'Your history is back on this phone, and backup is on.');
+      else if (result.reason === 'no-backup')
+        notify(
+          'Welcome back',
+          'This account has no backup yet, so this phone starts fresh. Log your last period on Today to see your estimates.',
+        );
+      else
+        notify(
+          'Welcome back',
+          `You’re logged in, but your history couldn’t be brought back yet: ${result.message} Try again from Profile › Account & backup.`,
+        );
+    });
+  }, [session, reason, welcomeBack]);
+
+  if (restoring) {
+    return (
+      <Screen nav="close" navTitle="Log in" testID="account-restoring">
+        <View style={{ alignItems: 'center', marginTop: space.huge, gap: space.lg }}>
+          <ActivityIndicator size="large" color={colors.primary} />
+          <Text variant="title2" heading align="center">
+            Bringing back your history…
+          </Text>
+          <Text variant="callout" tone="muted" align="center">
+            This only takes a moment.
+          </Text>
+        </View>
+      </Screen>
+    );
+  }
 
   if (!cloudConfigured) {
     return (
@@ -74,7 +120,7 @@ export default function Account() {
         Your account
       </Text>
       <Text variant="callout" tone="muted" style={{ marginTop: space.xs, marginBottom: space.xl }}>
-        Signed in as {session.user.email}
+        Logged in as {session.user.email}
       </Text>
 
       <ListGroup title="Backup">
@@ -120,8 +166,12 @@ const INTRO: Record<Reason, { title: string; body: string }> = {
     title: 'Back up your history',
     body: 'An account is optional. It lets you restore your data on a new phone. Nothing is uploaded until you turn backup on.',
   },
+  login: {
+    title: 'Welcome back',
+    body: 'Log in to bring back your history. You won’t need to answer the setup questions again.',
+  },
   partner: {
-    title: 'Sign in to link a partner',
+    title: 'Log in to link a partner',
     body: 'Partner mode needs an account for each of you, so only your partner can see what you share. Your log stays on this phone, and backup stays off unless you turn it on.',
   },
 };
@@ -156,7 +206,7 @@ function AuthForm({ reason }: { reason: Reason }) {
       if (mode === 'sign-in') await signIn(email, password);
       else if (mode === 'sign-up') {
         const { needsConfirmation } = await signUp(email, password);
-        if (needsConfirmation) setMessage({ tone: 'info', text: 'Check your inbox to confirm your email, then sign in.' });
+        if (needsConfirmation) setMessage({ tone: 'info', text: 'Check your inbox to confirm your email, then log in.' });
       } else {
         await sendPasswordReset(email);
         setMessage({ tone: 'info', text: 'If an account exists for that email, a reset link is on its way.' });
@@ -169,7 +219,7 @@ function AuthForm({ reason }: { reason: Reason }) {
   };
 
   return (
-    <Screen nav="close" navTitle={reason === 'partner' ? 'Account' : 'Account & backup'} testID="auth">
+    <Screen nav="close" navTitle={reason === 'login' ? 'Log in' : reason === 'partner' ? 'Account' : 'Account & backup'} testID="auth">
       <Text variant="title1" heading style={{ marginTop: space.sm }}>
         {mode === 'reset' ? 'Reset your password' : INTRO[reason].title}
       </Text>
@@ -184,7 +234,7 @@ function AuthForm({ reason }: { reason: Reason }) {
           <Segmented<Mode>
             label="Account"
             options={[
-              { value: 'sign-in', label: 'Sign in' },
+              { value: 'sign-in', label: 'Log in' },
               { value: 'sign-up', label: 'Create account' },
             ]}
             value={mode}
@@ -222,7 +272,8 @@ function AuthForm({ reason }: { reason: Reason }) {
         </View>
       ) : null}
       <Button
-        label={mode === 'sign-in' ? 'Sign in' : mode === 'sign-up' ? 'Create account' : 'Send reset link'}
+        label={mode === 'sign-in' ? 'Log in' : mode === 'sign-up' ? 'Create account' : 'Send reset link'}
+        testID="auth-submit"
         size="lg"
         fullWidth
         loading={busy}
@@ -231,7 +282,7 @@ function AuthForm({ reason }: { reason: Reason }) {
       />
       <View style={{ marginTop: space.md }}>
         <Button
-          label={mode === 'reset' ? 'Back to sign in' : 'Forgot password?'}
+          label={mode === 'reset' ? 'Back to log in' : 'Forgot password?'}
           variant="ghost"
           fullWidth
           onPress={() => {
