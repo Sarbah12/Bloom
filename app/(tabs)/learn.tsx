@@ -28,6 +28,8 @@ function categoryStyle(category: ArticleCategory, colors: Theme['colors']): { bg
       return { bg: colors.phase.luteal.soft, fg: colors.phase.luteal.onSoft, icon: 'thermometer' };
     case 'Care':
       return { bg: colors.phase.follicular.soft, fg: colors.phase.follicular.onSoft, icon: 'heart' };
+    case 'Pregnancy':
+      return { bg: colors.primarySoft, fg: colors.onPrimarySoft, icon: 'heart' };
   }
 }
 
@@ -104,7 +106,7 @@ export default function Learn() {
         <GradientCard
           variant="tint"
           onPress={() => router.push('/assistant')}
-          accessibilityLabel="Ask Bloom Assistant. Private answers about periods and symptoms that stay on your phone."
+          accessibilityLabel="Ask Bloom Assistant. Private answers about periods, symptoms and pregnancy that stay on your phone."
           style={{ marginBottom: space.xl }}
           testID="learn-assistant"
         >
@@ -113,7 +115,7 @@ export default function Learn() {
             <View style={{ flex: 1, marginRight: space.md }}>
               <Text variant="headline">Ask Bloom Assistant</Text>
               <Text variant="footnote" tone="muted" style={{ marginTop: 2 }}>
-                Private answers about periods and symptoms, right on your phone
+                Private answers about periods, symptoms and pregnancy, right on your phone
               </Text>
             </View>
             <ArrowCircle bg={colors.primary} fg={colors.onPrimary} />

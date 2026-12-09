@@ -7,7 +7,9 @@
  * needs a named reviewer and a review date (see docs/LAUNCH.md).
  */
 
-export type ArticleCategory = 'Basics' | 'Symptoms' | 'Mood' | 'Fertility' | 'Menopause' | 'Care';
+import { PREGNANCY_ARTICLES } from './pregnancy-articles.ts';
+
+export type ArticleCategory = 'Basics' | 'Symptoms' | 'Mood' | 'Fertility' | 'Menopause' | 'Care' | 'Pregnancy';
 
 export interface Article {
   slug: string;
@@ -17,6 +19,8 @@ export interface Article {
   summary: string;
   sections: { heading?: string; paragraphs?: string[]; bullets?: string[] }[];
   sources: { label: string; url: string }[];
+  /** Extra words for Bloom Assistant's search; not shown. */
+  keywords?: string;
   review: { status: 'pending' } | { status: 'reviewed'; by: string; on: string };
 }
 
@@ -399,6 +403,12 @@ export const ARTICLES: Article[] = [
   },
 ];
 
+/**
+ * Everything Bloom Assistant can search and link to: the Learn articles plus
+ * the pregnancy guidance (which has its own screen, so it isn't on the grid).
+ */
+export const ALL_ARTICLES: Article[] = [...ARTICLES, ...PREGNANCY_ARTICLES];
+
 export function articleBySlug(slug: string): Article | undefined {
-  return ARTICLES.find((a) => a.slug === slug);
+  return ALL_ARTICLES.find((a) => a.slug === slug);
 }

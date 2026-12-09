@@ -9,7 +9,15 @@ import { GradientCard } from '@/components/ui/GradientCard';
 import { Notice } from '@/components/ui/Feedback';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
-import { buildPrompt, feelingOf, findArticles, libraryAnswer, urgentAdvice, type ChatTurn } from '@/lib/assistant/local';
+import {
+  buildPrompt,
+  feelingOf,
+  findArticles,
+  isPregnancyQuestion,
+  libraryAnswer,
+  urgentAdvice,
+  type ChatTurn,
+} from '@/lib/assistant/local';
 import { buildCycleSummary } from '@/lib/assistant/summary';
 import { useCycle, useData } from '@/lib/data/store';
 import { useTheme } from '@/theme/theme';
@@ -23,6 +31,7 @@ const STARTERS = [
   'Is it normal for my period to be this painful?',
   'What should I tell my doctor about period pain?',
   'Is my cycle length normal?',
+  'I’m pregnant. What should I avoid?',
 ];
 
 interface Turn extends ChatTurn {
@@ -30,6 +39,8 @@ interface Turn extends ChatTurn {
   articles?: { slug: string; title: string }[];
   /** The question was about pain: offer the Cramp relief tools too. */
   relief?: boolean;
+  /** The question was about conceiving or pregnancy: offer the Pregnancy screen. */
+  pregnancy?: boolean;
 }
 
 /** Why the on-device model can't be used, in the person's terms. */
@@ -96,7 +107,7 @@ function Intro() {
       nav="close"
       navTitle={NAV_TITLE}
       title="Here for you, any time"
-      subtitle="Ask about cramps, moods, your cycle or what to tell your doctor — kindly, privately, on your phone."
+      subtitle="Ask about cramps, moods, your cycle, pregnancy or what to tell your doctor — kindly, privately, on your phone."
       footer={<Button label="Start chatting" size="lg" fullWidth loading={busy} onPress={start} testID="assistant-start" />}
     >
       <View style={{ gap: space.xl }}>
@@ -147,12 +158,13 @@ function Chat() {
     input.current?.clear();
     setError(null);
 
+    // Pregnancy aches aren't period cramps: offer the Pregnancy screen instead of Cramp relief.
+    const pregnancy = isPregnancyQuestion(question);
+    const relief = feelingOf(question) === 'pain' && !pregnancy;
+
     if (!onDevice) {
       const answer = libraryAnswer(question);
-      setTurns([
-        ...history,
-        { role: 'assistant', content: answer.text, articles: answer.articles, relief: feelingOf(question) === 'pain' },
-      ]);
+      setTurns([...history, { role: 'assistant', content: answer.text, articles: answer.articles, relief, pregnancy }]);
       return;
     }
 
@@ -160,11 +172,10 @@ function Chat() {
     const urgent = urgentAdvice(question);
     const lead = urgent ? `${urgent}\n\n` : '';
     const articles = findArticles(question, 1).map((a) => ({ slug: a.slug, title: a.title }));
-    const relief = feelingOf(question) === 'pain';
     const show = (reply: string) =>
-      setTurns((all) => [...all.slice(0, -1), { role: 'assistant', content: lead + reply, articles, relief }]);
+      setTurns((all) => [...all.slice(0, -1), { role: 'assistant', content: lead + reply, articles, relief, pregnancy }]);
 
-    setTurns([...history, { role: 'assistant', content: lead, articles, relief }]);
+    setTurns([...history, { role: 'assistant', content: lead, articles, relief, pregnancy }]);
     setBusy(true);
     const controller = new AbortController();
     abort.current = controller;
@@ -188,7 +199,7 @@ function Chat() {
         // answer kindly, from Bloom's own reviewed articles. The library
         // answer already leads with any urgent guidance.
         const answer = libraryAnswer(question);
-        setTurns((all) => [...all.slice(0, -1), { role: 'assistant', content: answer.text, articles: answer.articles, relief }]);
+        setTurns((all) => [...all.slice(0, -1), { role: 'assistant', content: answer.text, articles: answer.articles, relief, pregnancy }]);
       }
     } finally {
       setBusy(false);
@@ -352,10 +363,13 @@ function Chat() {
                 ) : (
                   <ActivityIndicator color={colors.primary} />
                 )}
-                {!mine && (t.articles?.length || t.relief) && !(busy && i === turns.length - 1) ? (
+                {!mine && (t.articles?.length || t.relief || t.pregnancy) && !(busy && i === turns.length - 1) ? (
                   <View style={{ marginTop: space.sm, gap: space.xs, alignItems: 'flex-start' }}>
                     {t.relief ? (
                       <Button label="Try cramp relief now" icon="heart" variant="soft" onPress={() => router.push('/relief')} />
+                    ) : null}
+                    {t.pregnancy ? (
+                      <Button label="Open Pregnancy guide" icon="heart" variant="soft" onPress={() => router.push('/pregnancy')} />
                     ) : null}
                     {t.articles?.map((a) => (
                       <Button key={a.slug} label={`Read: ${a.title}`} variant="ghost" onPress={() => router.push(`/learn/${a.slug}`)} />
