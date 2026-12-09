@@ -3,7 +3,7 @@
 .policy h2 { font-size: 26px; margin-top: 44px; }
 .policy h2:first-child { margin-top: 0; }
 .policy p, .policy li { color: var(--ink-muted); font-size: 16.5px; }
-.policy ul { padding-left: 20px; }
+.policy ul, .policy ol { padding-left: 20px; }
 .policy li { margin-bottom: 6px; }
 .policy .updated { font-size: 14px; color: var(--ink-muted); margin-bottom: 36px; }
 

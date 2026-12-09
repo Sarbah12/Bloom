@@ -70,6 +70,7 @@ If you're worried about your health, talk to a doctor or pharmacist.
 - Support: https://www.bloomfoundation.net/bloom-support
 - Marketing: https://www.bloomfoundation.net/app
 - Privacy policy: https://www.bloomfoundation.net/bloom-privacy
+- Delete account (Google Play): https://www.bloomfoundation.net/bloom-delete-account
 
 ## Other
 
