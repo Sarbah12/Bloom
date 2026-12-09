@@ -6,3 +6,20 @@
 .policy ul { padding-left: 20px; }
 .policy li { margin-bottom: 6px; }
 .policy .updated { font-size: 14px; color: var(--ink-muted); margin-bottom: 36px; }
+
+/* Bloom app privacy policy and support pages */
+.app-doc h3 { font-size: 19px; margin: 28px 0 8px; }
+.app-doc .card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px 26px; margin: 0 0 28px; box-shadow: var(--shadow); }
+.app-doc .card > h2:first-child { margin-top: 0; font-size: 22px; }
+.app-doc .summary { background: var(--blush); border-color: transparent; box-shadow: none; }
+.app-doc .summary li { color: var(--ink); }
+.app-doc .toc strong { display: block; margin-bottom: 8px; }
+.app-doc .toc ol { columns: 2; column-gap: 32px; margin: 0; padding-left: 20px; }
+.app-doc .toc li { break-inside: avoid; margin-bottom: 4px; font-size: 15px; }
+.app-doc a { color: var(--accent); text-underline-offset: 3px; }
+.app-doc .table-scroll { overflow-x: auto; margin: 16px 0 20px; }
+.app-doc table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.app-doc th, .app-doc td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); color: var(--ink-muted); }
+.app-doc th { color: var(--ink); font-weight: 600; font-size: 13px; }
+.app-doc > p.muted:last-child { margin-top: 40px; font-size: 14px; }
+@media (max-width: 600px) { .app-doc .toc ol { columns: 1; } }

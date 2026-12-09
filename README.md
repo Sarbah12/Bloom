@@ -150,10 +150,11 @@ Before launch, add SMTP (`GOTRUE_SMTP_*`) and set
 `GOTRUE_MAILER_AUTOCONFIRM=false` so emails are confirmed and password resets
 can be sent.
 
-**Website** (`site/`): home, privacy policy and support pages, served by
-Caddy on the Railway `website` service —
-https://website-production-cc3c0a16.up.railway.app. Deploy changes with
-`railway up site --path-as-root --service website`.
+**Website:** Bloom's privacy policy and support page are on the Bloom
+Foundation website (`foundation/`): https://www.bloomfoundation.net/bloom-privacy
+and https://www.bloomfoundation.net/bloom-support. The old Railway
+`website` service (`site/`) now only forwards its pages there; deploy changes to
+it with `railway up site --path-as-root --service website`.
 
 **Sign in with Apple / Google:** native sheets on the phone hand an ID token to
 `signInWithIdToken` (`lib/supabase/social.ts`). Auth service variables:

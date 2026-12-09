@@ -67,9 +67,9 @@ If you're worried about your health, talk to a doctor or pharmacist.
 
 ## URLs
 
-- Support: https://website-production-cc3c0a16.up.railway.app/support
-- Marketing: https://website-production-cc3c0a16.up.railway.app/
-- Privacy policy: https://website-production-cc3c0a16.up.railway.app/privacy
+- Support: https://www.bloomfoundation.net/bloom-support
+- Marketing: https://www.bloomfoundation.net/app
+- Privacy policy: https://www.bloomfoundation.net/bloom-privacy
 
 ## Other
 

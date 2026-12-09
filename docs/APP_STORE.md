@@ -7,11 +7,11 @@ App Group: `group.com.sarbah.bloom`. iPhone only. Minimum iOS 16.4.
 ## Before the first upload — blockers
 
 - [x] **App name:** “Bloom: Period & Cycle Tracker” (home-screen name “Bloom”). Listing text is in `docs/APP_STORE_LISTING.md`.
-- [x] **Privacy policy URL:** https://website-production-cc3c0a16.up.railway.app/privacy
+- [x] **Privacy policy URL:** https://www.bloomfoundation.net/bloom-privacy
       (version 2026-12, also linked in the app: Profile → Privacy policy).
       Have it reviewed by someone qualified in data-protection law before
       launch — especially sections 6 (legal basis), 7 (transfers) and 11.
-- [x] **Support URL:** https://website-production-cc3c0a16.up.railway.app/support
+- [x] **Support URL:** https://www.bloomfoundation.net/bloom-support
 - [ ] Optional: a custom domain for the site (e.g. bloomapp.com) — then
       update `lib/content/links.ts` and the URLs in App Store Connect.
 - [ ] **Clinical review** of health content (see `docs/LAUNCH.md`).

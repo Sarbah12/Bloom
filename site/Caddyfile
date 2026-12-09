@@ -1,4 +1,4 @@
-# Bloom's public website: privacy policy, support and home page.
+# Old Bloom website address: forwards every page to bloomfoundation.net.
 {
 	admin off
 	auto_https off
@@ -15,9 +15,11 @@
 		Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 		-Server
 	}
-	# /privacy and /support work without .html
-	try_files {path} {path}.html
-	file_server
+	# Bloom's pages now live on the Bloom Foundation website. Old links (the
+	# App Store listing, older app builds) are sent there permanently.
+	redir /privacy* https://www.bloomfoundation.net/bloom-privacy 301
+	redir /support* https://www.bloomfoundation.net/bloom-support 301
+	redir * https://www.bloomfoundation.net/app 301
 	log {
 		output discard
 	}
