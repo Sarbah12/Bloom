@@ -1,5 +1,5 @@
 /* Bloom app page: phone mock-up, features, privacy promises, questions. */
-.app-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; text-align: left; padding: 140px 64px 70px; background: radial-gradient(60% 80% at 80% 40%, rgba(240, 150, 194, 0.45) 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #fdf3f8, #fff); }
+.app-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; text-align: left; padding: 140px var(--gutter) 70px; background: radial-gradient(60% 80% at 80% 40%, rgba(240, 150, 194, 0.45) 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #fdf3f8, #fff); }
 .app-hero h1 { font-size: clamp(38px, 5.2vw, 62px); }
 .app-hero .lead { font-size: 18px; color: var(--ink-muted); max-width: 520px; }
 .app-hero .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-muted); margin-top: 6px; }
