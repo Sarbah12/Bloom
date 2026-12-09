@@ -3,9 +3,7 @@
 .mv .card { padding: 34px; }
 .mv .card h3 { font-size: 26px; }
 .mv .card p { font-size: 17px; }
-.mv .card.dark { background: linear-gradient(135deg, var(--deep), var(--glow)); border: 0; }
-.mv .card.dark h3, .mv .card.dark .eyebrow { color: #fff; }
-.mv .card.dark p { color: rgba(255, 255, 255, 0.88); }
+.mv .card.dark { background: radial-gradient(70% 120% at 100% 100%, rgba(240, 150, 194, 0.4) 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(135deg, #fff, var(--blush)); }
 
 .values .card h3 { display: flex; align-items: center; gap: 12px; }
 
