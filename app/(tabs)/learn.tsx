@@ -121,6 +121,27 @@ export default function Learn() {
         </GradientCard>
       ) : null}
 
+      {!category ? (
+        <GradientCard
+          variant="tint"
+          onPress={() => router.push('/pregnancy')}
+          accessibilityLabel="Pregnancy. Trying to conceive, tips for each trimester and when to go to hospital."
+          style={{ marginBottom: space.xl }}
+          testID="learn-pregnancy"
+        >
+          <View style={styles.tileFooter}>
+            <Feather name="heart" size={22} color={colors.primary} style={{ marginRight: space.md }} />
+            <View style={{ flex: 1, marginRight: space.md }}>
+              <Text variant="headline">Pregnancy</Text>
+              <Text variant="footnote" tone="muted" style={{ marginTop: 2 }}>
+                Trying to conceive, tips for each trimester and when to go to hospital
+              </Text>
+            </View>
+            <ArrowCircle bg={colors.primary} fg={colors.onPrimary} />
+          </View>
+        </GradientCard>
+      ) : null}
+
       <ChipGroup scroll>
         <Chip role="radio" label="All" selected={!category} onPress={() => setCategory(null)} />
         {CATEGORIES.map((c) => (

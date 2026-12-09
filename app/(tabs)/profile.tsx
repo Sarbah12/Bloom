@@ -107,6 +107,13 @@ export default function Profile() {
           onPress={() => router.push('/settings/cycle')}
         />
         <ListRow
+          icon="heart"
+          title="Pregnancy"
+          value={data.profile.journey?.mode === 'pregnant' ? 'Pregnant' : data.profile.journey?.mode === 'conceive' ? 'Trying' : 'Off'}
+          onPress={() => router.push('/pregnancy')}
+          testID="profile-pregnancy"
+        />
+        <ListRow
           icon="book"
           title="Private journal"
           value={String(data.journal.filter((j) => !j.deletedAt).length)}

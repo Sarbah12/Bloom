@@ -100,11 +100,23 @@ export interface Preferences {
   appleHealth: boolean;
 }
 
+/**
+ * Trying to conceive or pregnant. Kept on this phone and in exported backups;
+ * not part of the cloud backup yet.
+ */
+export interface Journey {
+  mode: 'conceive' | 'pregnant';
+  /** Estimated due date, when pregnant. */
+  dueDate?: ISODate;
+  updatedAt: Timestamp;
+}
+
 export interface Profile {
   name?: string;
   birthYear?: number;
   goals: GoalKey[];
   onboardedAt?: Timestamp;
+  journey?: Journey;
 }
 
 export interface AppData {

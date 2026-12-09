@@ -14,6 +14,7 @@ import { QuickAction, QuickActions } from '@/components/ui/QuickAction';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { FindingCard } from '@/components/insights/FindingCard';
+import { JourneyCard, usePregnancy } from '@/components/pregnancy/JourneyCard';
 import { CONFIDENCE_LABEL, periodHeadsUp, suggestionsForToday } from '@/lib/content/insights';
 import { findDeviations } from '@/lib/cycle/changes';
 import { findPatterns } from '@/lib/cycle/patterns';
@@ -95,6 +96,7 @@ export default function Home() {
   const todayLog = data.days[today];
   const name = data.profile.name;
   const openLog = () => router.push(`/log/${today}`);
+  const pregnancy = usePregnancy();
 
   const quick = (
     <Card style={{ marginTop: space.lg }}>
@@ -114,26 +116,29 @@ export default function Home() {
     return (
       <Screen withTabBar header={<Header name={name} />} testID="home">
         <SaveWarning />
-        <GradientCard>
-          <Text variant="eyebrow" color={colors.onHeroMuted}>
-            Let’s begin
-          </Text>
-          <Text variant="title1" color={colors.onHero} style={{ marginTop: space.sm }}>
-            Log a period to see your estimates
-          </Text>
-          <Text variant="callout" color={colors.onHeroMuted} style={{ marginTop: space.sm, marginBottom: space.xl }}>
-            Once Bloom knows when your last period started, it can estimate your next one, your phase and your fertile window.
-          </Text>
-          <View style={{ gap: space.sm }}>
-            <Button label="My period started today" icon="droplet" variant="inverse" onPress={() => actions.startPeriod(today)} />
-            <Button
-              label="Add an earlier period"
-              variant="ghost"
-              style={{ borderColor: colors.onHeroMuted }}
-              onPress={() => router.push('/(tabs)/calendar')}
-            />
-          </View>
-        </GradientCard>
+        <JourneyCard style={{ marginBottom: space.lg }} />
+        {pregnancy ? null : (
+          <GradientCard>
+            <Text variant="eyebrow" color={colors.onHeroMuted}>
+              Let’s begin
+            </Text>
+            <Text variant="title1" color={colors.onHero} style={{ marginTop: space.sm }}>
+              Log a period to see your estimates
+            </Text>
+            <Text variant="callout" color={colors.onHeroMuted} style={{ marginTop: space.sm, marginBottom: space.xl }}>
+              Once Bloom knows when your last period started, it can estimate your next one, your phase and your fertile window.
+            </Text>
+            <View style={{ gap: space.sm }}>
+              <Button label="My period started today" icon="droplet" variant="inverse" onPress={() => actions.startPeriod(today)} />
+              <Button
+                label="Add an earlier period"
+                variant="ghost"
+                style={{ borderColor: colors.onHeroMuted }}
+                onPress={() => router.push('/(tabs)/calendar')}
+              />
+            </View>
+          </GradientCard>
+        )}
         {quick}
       </Screen>
     );
@@ -227,40 +232,45 @@ export default function Home() {
   return (
     <Screen withTabBar header={<Header name={name} />} testID="home">
       <SaveWarning />
-      <GradientCard
-        accessibilityLabel={`${hero.eyebrow}: ${hero.number} ${hero.unit}. ${hero.sub}. ${CONFIDENCE_LABEL[analysis.confidence]}.`}
-      >
-        <View style={styles.heroRow}>
-          <View style={{ flex: 1, paddingRight: space.md }}>
-            <Text variant="eyebrow" color={colors.onHeroMuted}>
-              {hero.eyebrow}
-            </Text>
-            <View style={[styles.numberRow, { marginTop: space.xs }]}>
-              <Text variant="hero" color={colors.onHero} adjustsFontSizeToFit numberOfLines={1}>
-                {hero.number}
+      {pregnancy ? (
+        <JourneyCard />
+      ) : (
+        <GradientCard
+          accessibilityLabel={`${hero.eyebrow}: ${hero.number} ${hero.unit}. ${hero.sub}. ${CONFIDENCE_LABEL[analysis.confidence]}.`}
+        >
+          <View style={styles.heroRow}>
+            <View style={{ flex: 1, paddingRight: space.md }}>
+              <Text variant="eyebrow" color={colors.onHeroMuted}>
+                {hero.eyebrow}
               </Text>
-              {hero.unit ? (
-                <Text variant="title2" color={colors.onHero} style={{ marginLeft: space.sm, marginBottom: 8 }}>
-                  {hero.unit}
+              <View style={[styles.numberRow, { marginTop: space.xs }]}>
+                <Text variant="hero" color={colors.onHero} adjustsFontSizeToFit numberOfLines={1}>
+                  {hero.number}
                 </Text>
-              ) : null}
+                {hero.unit ? (
+                  <Text variant="title2" color={colors.onHero} style={{ marginLeft: space.sm, marginBottom: 8 }}>
+                    {hero.unit}
+                  </Text>
+                ) : null}
+              </View>
+              <Text variant="footnote" color={colors.onHeroMuted}>
+                {hero.sub}
+              </Text>
             </View>
-            <Text variant="footnote" color={colors.onHeroMuted}>
-              {hero.sub}
-            </Text>
+            <HeroRing day={status.cycleDay} length={stats.averageCycleLength} />
           </View>
-          <HeroRing day={status.cycleDay} length={stats.averageCycleLength} />
-        </View>
-        {status.isPeriodDay ? null : (
-          <View style={[styles.pill, { borderRadius: radii.pill, borderColor: colors.onHeroMuted, marginTop: space.md }]}>
-            <Feather name="compass" size={13} color={colors.onHero} />
-            <Text variant="caption" color={colors.onHero} maxFontSizeMultiplier={1.3} style={{ marginLeft: 6 }}>
-              {CONFIDENCE_LABEL[analysis.confidence]}
-            </Text>
-          </View>
-        )}
-        {heroAction ? <View style={{ marginTop: space.lg }}>{heroAction}</View> : null}
-      </GradientCard>
+          {status.isPeriodDay ? null : (
+            <View style={[styles.pill, { borderRadius: radii.pill, borderColor: colors.onHeroMuted, marginTop: space.md }]}>
+              <Feather name="compass" size={13} color={colors.onHero} />
+              <Text variant="caption" color={colors.onHero} maxFontSizeMultiplier={1.3} style={{ marginLeft: 6 }}>
+                {CONFIDENCE_LABEL[analysis.confidence]}
+              </Text>
+            </View>
+          )}
+          {heroAction ? <View style={{ marginTop: space.lg }}>{heroAction}</View> : null}
+        </GradientCard>
+      )}
+      {pregnancy ? null : <JourneyCard style={{ marginTop: space.lg }} />}
 
       <GradientCard variant="tint" style={{ marginTop: space.lg }}>
         <View style={[styles.rowBetween, { marginBottom: space.lg, gap: space.sm }]}>
