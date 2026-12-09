@@ -3,6 +3,8 @@ import * as Linking from 'expo-linking';
 import { useEffect, useState } from 'react';
 
 import { supabase } from './client';
+import { logOutThisDevice, onLoggedOut } from './logout';
+import { encryptedSessionStorage } from './session-storage';
 import { signOutSocial } from './social';
 
 export function useSession(): { session: Session | null; loading: boolean } {
@@ -16,7 +18,12 @@ export function useSession(): { session: Session | null; loading: boolean } {
       setLoading(false);
     });
     const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
-    return () => data.subscription.unsubscribe();
+    // Log out can remove the stored session without Supabase firing SIGNED_OUT.
+    const stopLoggedOut = onLoggedOut(() => setSession(null));
+    return () => {
+      data.subscription.unsubscribe();
+      stopLoggedOut();
+    };
   }, []);
 
   return { session, loading };
@@ -73,9 +80,14 @@ export async function setNewPassword(password: string): Promise<void> {
   if (error) throw error;
 }
 
+/** Logs out of this phone. Always works offline; see logout.ts. */
 export async function signOut(): Promise<void> {
-  await supabase?.auth.signOut();
-  await signOutSocial();
+  if (supabase) {
+    // Supabase keeps the storage key on the client but doesn't expose it in its types.
+    const storageKey = (supabase.auth as unknown as { storageKey: string }).storageKey;
+    await logOutThisDevice(supabase.auth, encryptedSessionStorage, storageKey);
+  }
+  await signOutSocial().catch(() => {});
 }
 
 /** Deletes the account and every row of cloud data (see delete_my_account). */

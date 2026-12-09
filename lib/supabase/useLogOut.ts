@@ -21,6 +21,7 @@ export function useLogOut(): { logOut: () => Promise<boolean>; loggingOut: boole
     setLoggingOut(true);
     try {
       await signOut();
+      notify('Logged out', 'Everything you’ve logged is still on this phone. Log in again any time from Profile › Account & backup.');
       return true;
     } catch (e) {
       notify('Couldn’t log out', e instanceof Error ? e.message : String(e));
