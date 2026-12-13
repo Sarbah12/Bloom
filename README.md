@@ -124,14 +124,17 @@ window). Highlights:
 ## Backend (optional cloud backup)
 
 Cloud backup runs on **self-hosted Supabase on Railway** (project `bloom`,
-template “Supabase (Self-Hosted, Full Stack)”: Postgres, Auth, PostgREST,
-Storage, Meta, Studio and a Kong gateway). Only the gateway is public:
+from the template “Supabase (Self-Hosted, Full Stack)”). To keep the bill down
+it runs only what the app uses: Postgres, Auth, PostgREST (`rest`) and a Kong
+gateway, plus the nightly `bloom-backup` job. Storage, Meta and Studio were
+removed on 13 December 2026; the app never used them. Only the gateway is
+public:
 
 - API: `https://kong-production-2f400206.up.railway.app`
-- Studio (dashboard): same URL at `/`, behind basic auth —
-  `DASHBOARD_USERNAME` / `DASHBOARD_PASSWORD` in the kong service's Variables.
 - Keys: `ANON_KEY` (public, goes in the app) and `SERVICE_ROLE_KEY` (admin,
   never in the app or git) are in the kong service's Variables.
+- Kong still has routes for `/storage`, `/pg` and the dashboard at `/`; they
+  return errors until those services exist again.
 
 **App:** `.env` holds `EXPO_PUBLIC_SUPABASE_URL` and
 `EXPO_PUBLIC_SUPABASE_ANON_KEY` (see `.env.example`). Rebuild after changing it.
@@ -143,6 +146,16 @@ Storage, Meta, Studio and a Kong gateway). Only the gateway is public:
 SUPABASE_URL=https://kong-production-2f400206.up.railway.app \
 SUPABASE_SERVICE_ROLE_KEY=<from Railway> npm run migrate:remote
 ```
+
+This sends SQL through Kong's `/pg` route to the **meta** service, which is
+no longer running. Before migrating, add it back in the bloom project: new
+service named `meta` from the Docker image `supabase/postgres-meta` (the
+template's version), with `PG_META_PORT=8080`,
+`PG_META_DB_HOST=postgres.railway.internal`, `PG_META_DB_PORT=5432`,
+`PG_META_DB_NAME=postgres`, `PG_META_DB_USER=supabase_admin` and
+`PG_META_DB_PASSWORD=${{Postgres.POSTGRES_PASSWORD}}`. Delete it again
+afterwards. The same goes for the Studio dashboard if you want to browse the
+data.
 
 **Auth settings** (auth service Variables): `GOTRUE_SITE_URL=bloom://account`,
 `GOTRUE_URI_ALLOW_LIST` includes `bloom://account` and `bloom://account/reset`.
