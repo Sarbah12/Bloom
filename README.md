@@ -133,8 +133,12 @@ public:
 - API: `https://kong-production-2f400206.up.railway.app`
 - Keys: `ANON_KEY` (public, goes in the app) and `SERVICE_ROLE_KEY` (admin,
   never in the app or git) are in the kong service's Variables.
-- Kong still has routes for `/storage`, `/pg` and the dashboard at `/`; they
-  return errors until those services exist again.
+- Kong routes only `/auth/v1`, `/rest/v1` and `/graphql/v1`. Its config
+  (`KONG_DECLARATIVE_CONFIG_STRING`) must not point at a service that doesn't
+  exist: an empty host stops Kong from starting, which takes login and backup
+  down.
+- `KONG_NGINX_WORKER_PROCESSES=1`: without it Kong starts one worker per CPU
+  on Railway's host and used about 6 GB of memory (about $59 a month).
 
 **App:** `.env` holds `EXPO_PUBLIC_SUPABASE_URL` and
 `EXPO_PUBLIC_SUPABASE_ANON_KEY` (see `.env.example`). Rebuild after changing it.
@@ -153,8 +157,9 @@ service named `meta` from the Docker image `supabase/postgres-meta` (the
 template's version), with `PG_META_PORT=8080`,
 `PG_META_DB_HOST=postgres.railway.internal`, `PG_META_DB_PORT=5432`,
 `PG_META_DB_NAME=postgres`, `PG_META_DB_USER=supabase_admin` and
-`PG_META_DB_PASSWORD=${{Postgres.POSTGRES_PASSWORD}}`. Delete it again
-afterwards. The same goes for the Studio dashboard if you want to browse the
+`PG_META_DB_PASSWORD=${{Postgres.POSTGRES_PASSWORD}}`, and add a `meta`
+service with a `/pg/` route (key-auth, admin ACL) back to Kong's config.
+Afterwards remove the route from Kong first, then delete the service. The same goes for the Studio dashboard if you want to browse the
 data.
 
 **Auth settings** (auth service Variables): `GOTRUE_SITE_URL=bloom://account`,
