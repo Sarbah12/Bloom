@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Segmented } from '@/components/ui/Controls';
 import { EmptyState, Notice, SectionHeader, StatTile } from '@/components/ui/Feedback';
+import { Disclosure } from '@/components/ui/Disclosure';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { CONFIDENCE_LABEL, describePattern, PATTERN_DISCLAIMER, TIMING_PHASE } from '@/lib/content/insights';
@@ -79,7 +80,7 @@ export default function Insights() {
         <EmptyState
           icon="bar-chart-2"
           title="Insights grow with your history"
-          body="Log your periods and daily check-ins. After a couple of cycles, Bloom will show your averages, how regular you are, and patterns in your symptoms."
+          body="Log two or three periods and Bloom will show your average cycle, how regular you are, and when symptoms tend to appear."
           action={<Button label="Go to calendar" variant="soft" onPress={() => router.push('/(tabs)/calendar')} />}
         />
       </Screen>
@@ -87,11 +88,12 @@ export default function Insights() {
   }
 
   return (
-    <Screen withTabBar title="Insights" subtitle="Patterns from what you've logged. Estimates, not diagnoses." testID="insights">
+    <Screen withTabBar title="Insights" subtitle="What your logs say about your cycle. Estimates, not diagnoses." overlap testID="insights">
       <Card>
         <Text variant="title3">Your average cycle</Text>
         <Text variant="footnote" tone="muted" style={{ marginTop: 2, marginBottom: space.lg }}>
-          {stats.basis === 'history' ? `From your last ${plural(stats.countedCycles, 'cycle')}` : 'Will adapt as you log more cycles'}
+          {CONFIDENCE_LABEL[analysis.confidence]}
+          {stats.basis === 'history' ? ` · last ${plural(stats.countedCycles, 'cycle')}` : ''}
         </Text>
         <View style={[styles.phaseRow, { gap: space.lg, alignItems: 'center' }]}>
           <CycleRing
@@ -127,71 +129,33 @@ export default function Insights() {
       </Card>
       <View style={{ height: space.lg }} />
       <View style={[styles.grid, { gap: space.md }]}>
-        <StatTile
-          label="Avg. cycle"
-          value={`${stats.averageCycleLength} days`}
-          caption={
-            stats.basis === 'history'
-              ? `Last ${plural(stats.countedCycles, 'cycle')}`
-              : stats.basis === 'blended'
-                ? 'Your logs + typical length'
-                : 'From what you entered'
-          }
-        />
-        <StatTile
-          label="Avg. period"
-          value={`${stats.averagePeriodLength} days`}
-          caption={analysis.episodes.some((e) => !e.endIsEstimated) ? 'From logged periods' : 'From what you entered'}
-        />
-      </View>
-      <View style={[styles.grid, { gap: space.md, marginTop: space.md }]}>
+        <StatTile label="Avg. period" value={`${stats.averagePeriodLength} days`} caption="Bleeding days" />
         <StatTile
           label="Variation"
           value={stats.variation === null ? '—' : `${stats.variation} days`}
           caption={stats.variation === null ? 'Needs 2+ cycles' : 'Shortest to longest'}
         />
-        <StatTile label="Cycles logged" value={String(analysis.cycles.length)} caption={`${stats.countedCycles} used for estimates`} />
       </View>
 
-      <Card style={{ marginTop: space.lg }} background={colors.surfaceMuted}>
-        <Text variant="eyebrow" tone="muted">
-          Prediction confidence
-        </Text>
-        <Text variant="title2" style={{ marginTop: space.xs }}>
-          {CONFIDENCE_LABEL[analysis.confidence]}
-        </Text>
-        {analysis.confidenceReasons.map((r) => (
-          <Text key={r} variant="callout" tone="muted" style={{ marginTop: space.xs }}>
-            {r}
-          </Text>
-        ))}
-      </Card>
-
-      <SectionHeader title="Cycle history" />
       {analysis.cycles.length ? (
-        <Card>
-          <CycleHistoryChart cycles={analysis.cycles} />
-        </Card>
-      ) : (
-        <Text variant="callout" tone="muted">
-          Your first full cycle will appear here when your next period is logged.
-        </Text>
-      )}
+        <>
+          <SectionHeader title="Cycle history" />
+          <Card>
+            <CycleHistoryChart cycles={analysis.cycles} />
+          </Card>
+        </>
+      ) : null}
 
-      <SectionHeader title="What’s changed" />
       {changes.length ? (
-        <View style={{ gap: space.md }} testID="changes">
-          {changes.map((f) => (
-            <FindingCard key={f.id} finding={f} />
-          ))}
-        </View>
-      ) : (
-        <Text variant="callout" tone="muted">
-          {analysis.cycles.length >= 5
-            ? 'Nothing has shifted much. Your last 3 cycles look like the ones before.'
-            : 'After about 5 cycles, Bloom compares your last 3 with the ones before and tells you if anything has shifted.'}
-        </Text>
-      )}
+        <>
+          <SectionHeader title="What’s changed" />
+          <View style={{ gap: space.md }} testID="changes">
+            {changes.map((f) => (
+              <FindingCard key={f.id} finding={f} />
+            ))}
+          </View>
+        </>
+      ) : null}
 
       {deviations.length ? (
         <>
@@ -258,74 +222,70 @@ export default function Insights() {
         </>
       ) : (
         <Text variant="callout" tone="muted">
-          Keep checking in. A pattern appears once a symptom or mood shows up at the same point in at least two cycles.
+          When a symptom or mood shows up at the same point in two cycles, you’ll see it here.
         </Text>
       )}
 
-      <SectionHeader title="Symptom trends" />
       {trend ? (
-        <Card testID="trends">
-          <ChipGroup scroll>
-            {trendKeys.map((k) => {
-              const id = `${k.kind}:${k.key}`;
-              return (
-                <Chip
-                  key={id}
-                  role="radio"
-                  label={k.kind === 'symptom' ? symptomLabel(k.key) : moodLabel(k.key)}
-                  selected={trend === k}
-                  onPress={() => setTrendPick(id)}
-                />
-              );
-            })}
-          </ChipGroup>
-          <View style={{ marginTop: space.md }}>
-            <Segmented
-              label="Show trend"
-              options={[
-                { value: 'cycleDay', label: 'By cycle day' },
-                { value: 'month', label: 'By month' },
-              ]}
-              value={trendMode}
-              onChange={setTrendMode}
+        <Disclosure title="Symptom trends" testID="trends-toggle">
+          <Card testID="trends">
+            <ChipGroup scroll>
+              {trendKeys.map((k) => {
+                const id = `${k.kind}:${k.key}`;
+                return (
+                  <Chip
+                    key={id}
+                    role="radio"
+                    label={k.kind === 'symptom' ? symptomLabel(k.key) : moodLabel(k.key)}
+                    selected={trend === k}
+                    onPress={() => setTrendPick(id)}
+                  />
+                );
+              })}
+            </ChipGroup>
+            <View style={{ marginTop: space.md }}>
+              <Segmented
+                label="Show trend"
+                options={[
+                  { value: 'cycleDay', label: 'By cycle day' },
+                  { value: 'month', label: 'By month' },
+                ]}
+                value={trendMode}
+                onChange={setTrendMode}
+              />
+            </View>
+            <Text variant="headline" style={{ marginTop: space.lg }}>
+              {trendName}
+            </Text>
+            <Text variant="footnote" tone="muted" style={{ marginBottom: space.sm }}>
+              {trendMode === 'cycleDay'
+                ? peak
+                  ? `Most often on day${peak.from === peak.to ? ` ${peak.from}` : `s ${peak.from}–${peak.to}`} of your cycle`
+                  : 'Share of check-ins on each day of your cycle'
+                : 'Share of check-ins each month'}
+            </Text>
+            <TrendChart
+              buckets={trendBuckets}
+              mode={trendMode}
+              name={trendName}
+              color={trend.kind === 'symptom' ? colors.primary : colors.phase.luteal.solid}
             />
-          </View>
-          <Text variant="headline" style={{ marginTop: space.lg }}>
-            {trendName}
-          </Text>
-          <Text variant="footnote" tone="muted" style={{ marginBottom: space.sm }}>
-            {trendMode === 'cycleDay'
-              ? peak
-                ? `Most often on day${peak.from === peak.to ? ` ${peak.from}` : `s ${peak.from}–${peak.to}`} of your cycle`
-                : 'Share of check-ins on each day of your cycle'
-              : 'Share of check-ins each month'}
-          </Text>
-          <TrendChart
-            buckets={trendBuckets}
-            mode={trendMode}
-            name={trendName}
-            color={trend.kind === 'symptom' ? colors.primary : colors.phase.luteal.solid}
-          />
-          <Text variant="caption" tone="muted" style={{ marginTop: space.sm }}>
-            {trendMode === 'cycleDay' ? 'Cycle day 1 is the first day of your period.' : 'Last 6 months.'} Bars show the share of days you
-            checked in.
-          </Text>
-        </Card>
-      ) : (
-        <Text variant="callout" tone="muted">
-          Log symptoms or moods in your check-ins and their trends will appear here.
-        </Text>
-      )}
+            <Text variant="caption" tone="muted" style={{ marginTop: space.sm }}>
+              {trendMode === 'cycleDay' ? 'Day 1 is the first day of your period.' : 'Last 6 months.'} Taller bars mean it happened more
+              often.
+            </Text>
+          </Card>
+        </Disclosure>
+      ) : null}
 
-      <SectionHeader title="Body & lifestyle" />
       {life.sleep !== null || life.water !== null || life.activityLogged ? (
-        <>
+        <Disclosure title="Body & lifestyle">
           <View style={[styles.lifeRow, { gap: space.md }]}>
             <View style={styles.flex}>
               <StatTile
                 label="Sleep"
                 value={life.sleep !== null ? formatHours(Math.round(life.sleep * 2) / 2) : '—'}
-                caption="Average, last 30 days"
+                caption="30-day average"
               />
             </View>
             <View style={styles.flex}>
@@ -336,7 +296,7 @@ export default function Insights() {
             <StatTile
               label="Active days"
               value={life.activityLogged ? `${life.active} of ${life.activityLogged}` : '—'}
-              caption="Days you logged activity, last 30 days"
+              caption="Last 30 days"
             />
           </View>
           {life.notes.length ? (
@@ -350,17 +310,9 @@ export default function Insights() {
                 ))}
               </View>
             </Card>
-          ) : (
-            <Text variant="footnote" tone="muted" style={{ marginTop: space.sm }}>
-              After a few cycles of logging, Bloom will show how your sleep, water and activity change around your period.
-            </Text>
-          )}
-        </>
-      ) : (
-        <Text variant="callout" tone="muted">
-          Add sleep, water and activity in your check-in to see how they line up with your cycle.
-        </Text>
-      )}
+          ) : null}
+        </Disclosure>
+      ) : null}
 
       <GradientCard
         variant="tint"
@@ -372,53 +324,51 @@ export default function Insights() {
         <View style={[styles.lifeRow, { alignItems: 'center', gap: space.md }]}>
           <View style={styles.flex}>
             <Text variant="headline">Doctor visit report</Text>
-            <Text variant="footnote" tone="muted" style={{ marginTop: 2 }}>
-              A PDF of your cycles, symptoms and medications to share at an appointment
-            </Text>
           </View>
           <Feather name="chevron-right" size={20} color={colors.inkMuted} />
         </View>
       </GradientCard>
 
-      <SectionHeader title="Summary" />
-      <Segmented
-        label="Report period"
-        options={[
-          { value: 'month', label: 'This month' },
-          { value: 'year', label: 'This year' },
-        ]}
-        value={period}
-        onChange={setPeriod}
-      />
-      <Card style={{ marginTop: space.md }}>
-        <Text variant="footnote" tone="muted">
-          {formatRange(from, today)}
-        </Text>
-        <View style={[styles.grid, { gap: space.md, marginTop: space.md }]}>
-          <View style={styles.flex}>
-            <Text variant="title1">{report.periodsStarted}</Text>
-            <Text variant="footnote" tone="muted">
-              {report.periodsStarted === 1 ? 'period started' : 'periods started'}
-            </Text>
-          </View>
-          <View style={styles.flex}>
-            <Text variant="title1">{report.checkIns}</Text>
-            <Text variant="footnote" tone="muted">
-              {report.checkIns === 1 ? 'day logged' : 'days logged'}
-            </Text>
-          </View>
-        </View>
-        {report.topSymptoms.length ? (
-          <Text variant="callout" style={{ marginTop: space.md }}>
-            Most logged symptoms: {report.topSymptoms.map((s) => `${symptomLabel(s.key)} (${s.count})`).join(', ')}
+      <Disclosure title="Monthly and yearly totals" testID="insights-totals">
+        <Segmented
+          label="Report period"
+          options={[
+            { value: 'month', label: 'This month' },
+            { value: 'year', label: 'This year' },
+          ]}
+          value={period}
+          onChange={setPeriod}
+        />
+        <Card style={{ marginTop: space.md }}>
+          <Text variant="footnote" tone="muted">
+            {formatRange(from, today)}
           </Text>
-        ) : null}
-        {report.topMoods.length ? (
-          <Text variant="callout" style={{ marginTop: space.xs }}>
-            Most logged moods: {report.topMoods.map((s) => `${moodLabel(s.key)} (${s.count})`).join(', ')}
-          </Text>
-        ) : null}
-      </Card>
+          <View style={[styles.grid, { gap: space.md, marginTop: space.md }]}>
+            <View style={styles.flex}>
+              <Text variant="title1">{report.periodsStarted}</Text>
+              <Text variant="footnote" tone="muted">
+                {report.periodsStarted === 1 ? 'period started' : 'periods started'}
+              </Text>
+            </View>
+            <View style={styles.flex}>
+              <Text variant="title1">{report.checkIns}</Text>
+              <Text variant="footnote" tone="muted">
+                {report.checkIns === 1 ? 'day logged' : 'days logged'}
+              </Text>
+            </View>
+          </View>
+          {report.topSymptoms.length ? (
+            <Text variant="callout" style={{ marginTop: space.md }}>
+              Most logged symptoms: {report.topSymptoms.map((s) => `${symptomLabel(s.key)} (${s.count})`).join(', ')}
+            </Text>
+          ) : null}
+          {report.topMoods.length ? (
+            <Text variant="callout" style={{ marginTop: space.xs }}>
+              Most logged moods: {report.topMoods.map((s) => `${moodLabel(s.key)} (${s.count})`).join(', ')}
+            </Text>
+          ) : null}
+        </Card>
+      </Disclosure>
 
       {data.preferences.showFertility && upcoming ? (
         <>
@@ -440,20 +390,21 @@ export default function Insights() {
         </>
       ) : null}
 
-      <SectionHeader title="The four phases" />
-      <View style={{ gap: space.md }}>
-        {(Object.keys(PHASES) as Phase[]).map((phase) => (
-          <View key={phase} style={[styles.phaseRow, { gap: space.md }]}>
-            <View style={[styles.swatch, { backgroundColor: colors.phase[phase].solid }]} />
-            <View style={styles.flex}>
-              <Text variant="headline">{PHASES[phase].label}</Text>
-              <Text variant="callout" tone="muted">
-                {PHASES[phase].body}
-              </Text>
+      <Disclosure title="The four phases">
+        <View style={{ gap: space.md }}>
+          {(Object.keys(PHASES) as Phase[]).map((phase) => (
+            <View key={phase} style={[styles.phaseRow, { gap: space.md }]}>
+              <View style={[styles.swatch, { backgroundColor: colors.phase[phase].solid }]} />
+              <View style={styles.flex}>
+                <Text variant="headline">{PHASES[phase].label}</Text>
+                <Text variant="callout" tone="muted">
+                  {PHASES[phase].body}
+                </Text>
+              </View>
             </View>
-          </View>
-        ))}
-      </View>
+          ))}
+        </View>
+      </Disclosure>
     </Screen>
   );
 }

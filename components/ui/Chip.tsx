@@ -35,7 +35,7 @@ export function Chip({ label, selected, onPress, icon, tint, role = 'checkbox', 
         styles.chip,
         {
           backgroundColor: bg,
-          borderColor: selected ? bg : colors.borderStrong,
+          borderColor: selected ? bg : colors.border,
           borderRadius: radii.pill,
           paddingHorizontal: space.lg,
           opacity: pressed ? 0.8 : 1,

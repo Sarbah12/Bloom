@@ -66,13 +66,7 @@ function Choose({ onConceive }: { onConceive: () => void }) {
     </Card>
   );
   return (
-    <Screen
-      nav="back"
-      eyebrow="Pregnancy"
-      title="Trying for a baby, or expecting one?"
-      subtitle="Bloom can guide you through it. Everything stays private on your phone."
-      testID="pregnancy-choose"
-    >
+    <Screen nav="back" title="Trying, or expecting?" subtitle="Bloom can guide you through it." testID="pregnancy-choose">
       {option(
         'sun',
         'I’m trying to conceive',
@@ -83,7 +77,7 @@ function Choose({ onConceive }: { onConceive: () => void }) {
       {option(
         'heart',
         'I’m pregnant',
-        'Your week, tips for each trimester, antenatal visits and when to go to hospital.',
+        'Your week, antenatal visits and when to go to hospital.',
         () => router.push('/pregnancy/due-date'),
         'pregnancy-choose-pregnant',
       )}
@@ -98,13 +92,7 @@ function Choose({ onConceive }: { onConceive: () => void }) {
 function Conceive({ onStop }: { onStop: () => void }) {
   const { colors, space } = useTheme();
   return (
-    <Screen
-      nav="back"
-      eyebrow="Pregnancy"
-      title="Trying to conceive"
-      subtitle="Small steps that make a difference, for you and your partner."
-      testID="pregnancy-conceive"
-    >
+    <Screen nav="back" eyebrow="Pregnancy" title="Trying to conceive" testID="pregnancy-conceive">
       <GradientCard
         variant="tint"
         onPress={() => router.push('/(tabs)/calendar')}
@@ -115,7 +103,7 @@ function Conceive({ onStop }: { onStop: () => void }) {
           <View style={styles.flex}>
             <Text variant="headline">Your fertile days</Text>
             <Text variant="footnote" tone="muted" style={{ marginTop: 2 }}>
-              See Bloom’s estimate on your calendar. It’s a guide, not a guarantee.
+              See the estimate on your calendar.
             </Text>
           </View>
           <Feather name="chevron-right" size={20} color={colors.inkMuted} />

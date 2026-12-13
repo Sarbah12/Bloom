@@ -55,7 +55,7 @@ export default function RemindersScreen() {
   };
 
   return (
-    <Screen nav="back" title="Reminders" subtitle="Gentle nudges, scheduled on this phone." testID="reminders">
+    <Screen nav="back" title="Reminders" testID="reminders">
       {!supportsReminders ? (
         <View style={{ marginBottom: space.xl }}>
           <Notice tone="info">Reminders work in the iOS and Android apps, not in the browser preview.</Notice>
@@ -69,8 +69,8 @@ export default function RemindersScreen() {
             title="Let Bloom keep track for you"
             action={<Button label="Turn on period reminders" onPress={turnOnRecommended} testID="reminders-recommended" />}
           >
-            A heads-up before your period, a nudge on the day it’s due, and a gentle check-in while it lasts. Discreet on the lock
-            screen unless you change it below.
+            A heads-up before your period, a nudge on the day it’s due, and a gentle check-in while it lasts. Discreet on the lock screen
+            unless you change it below.
           </Notice>
         </View>
       ) : null}
@@ -103,7 +103,7 @@ export default function RemindersScreen() {
         <ListRow
           icon="sunrise"
           title="On the day it’s due"
-          subtitle="Tap “It started” from the notification. If it hasn’t been logged three days later, Bloom asks again."
+          subtitle="Log it straight from the notification"
           toggle={{
             value: periodDue.enabled,
             disabled: !supportsReminders,

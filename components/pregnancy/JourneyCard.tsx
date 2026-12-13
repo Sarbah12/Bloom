@@ -85,7 +85,7 @@ export function JourneyCard({ style }: { style?: StyleProp<ViewStyle> }) {
         <View style={styles.flex}>
           <Text variant="title3">{pregnantNoDate ? 'Your pregnancy' : 'Trying to conceive'}</Text>
           <Text variant="callout" tone="muted" style={{ marginTop: 2 }}>
-            {pregnantNoDate ? 'Add your due date to see your week and tips.' : 'How to prepare, timing, and when to see a doctor.'}
+            {pregnantNoDate ? 'Add your due date to see your week and tips' : 'Timing, tips and when to see a doctor'}
           </Text>
         </View>
         <Feather name="chevron-right" size={20} color={colors.inkMuted} />

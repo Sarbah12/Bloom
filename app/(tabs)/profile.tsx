@@ -9,7 +9,7 @@ import { ListGroup, ListRow } from '@/components/ui/ListRow';
 import { supportsWidget } from '@/lib/widget';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
-import { CREDIT, PRIVACY_POLICY_URL, SUPPORT_URL } from '@/lib/content/links';
+import { CREDIT, PRIVACY_POLICY_URL, SUPPORT_URL, TERMS_URL } from '@/lib/content/links';
 import { MEDICAL_DISCLAIMER } from '@/lib/content/phases';
 import { useData } from '@/lib/data/store';
 import { useRestore } from '@/lib/data/useRestore';
@@ -93,12 +93,7 @@ export default function Profile() {
   ].filter(Boolean).length;
 
   return (
-    <Screen
-      withTabBar
-      title={data.profile.name ? data.profile.name : 'Profile'}
-      subtitle="Your settings, privacy and data."
-      testID="profile"
-    >
+    <Screen withTabBar title={data.profile.name ? data.profile.name : 'Profile'} testID="profile">
       <ListGroup title="Tracking">
         <ListRow
           icon="sliders"
@@ -138,7 +133,7 @@ export default function Profile() {
         <ListRow
           icon="file-text"
           title="Doctor visit report"
-          subtitle="A PDF summary to share at an appointment"
+          subtitle="A PDF to show at an appointment"
           onPress={() => router.push('/report')}
           testID="profile-report"
         />
@@ -150,8 +145,8 @@ export default function Profile() {
         />
         <ListRow
           icon="sun"
-          title="Show fertility estimates"
-          subtitle="Fertile window and ovulation in the calendar and insights"
+          title="Fertility estimates"
+          subtitle="Fertile days and ovulation on your calendar"
           toggle={{ value: prefs.showFertility, onChange: (v) => actions.updatePreferences({ showFertility: v }) }}
           last
         />
@@ -162,18 +157,16 @@ export default function Profile() {
           <ListRow
             icon="lock"
             title="App Lock"
-            subtitle="Require Face ID, fingerprint or passcode to open Bloom"
+            subtitle="Open Bloom with Face ID, fingerprint or passcode"
             toggle={{ value: prefs.appLock, onChange: toggleLock }}
           />
         ) : null}
         {supportsWidget ? (
           <ListRow
             icon="grid"
-            title="Detailed home screen widget"
+            title="Detailed widget"
             subtitle={
-              prefs.widgetDetailed
-                ? 'The widget says “Period in 5 days”'
-                : 'Off: the widget shows only numbers, like “Day 14 · 14 days to go”'
+              prefs.widgetDetailed ? 'Shows “Period in 5 days” on your home screen' : 'Off: shows numbers only, no mention of periods'
             }
             toggle={{ value: prefs.widgetDetailed, onChange: (widgetDetailed) => actions.updatePreferences({ widgetDetailed }) }}
             testID="widget-detail"
@@ -243,7 +236,7 @@ export default function Profile() {
           <ListRow
             icon="log-out"
             title="Log out"
-            subtitle={session.user.email ? `Logged in as ${session.user.email}` : 'Your records stay on this phone'}
+            subtitle={session.user.email ?? undefined}
             onPress={loggingOut ? undefined : logOut}
             testID="profile-log-out"
             last
@@ -263,7 +256,7 @@ export default function Profile() {
       ) : null}
 
       <ListGroup title="Your data">
-        <ListRow icon="download" title="Export my data" subtitle="Save everything you've logged as a backup file" onPress={exportData} />
+        <ListRow icon="download" title="Export my data" subtitle="Save a backup file" onPress={exportData} />
         <ListRow icon="upload" title="Restore from a backup" subtitle="Bring your history to this phone" onPress={restore} />
         <ListRow icon="trash-2" title="Delete all my data" destructive onPress={eraseAll} last />
       </ListGroup>
@@ -277,8 +270,14 @@ export default function Profile() {
       ) : null}
 
       <ListGroup title="About">
-        <ListRow icon="info" title="About Bloom" subtitle={MEDICAL_DISCLAIMER} />
+        <ListRow
+          icon="info"
+          title="About Bloom"
+          subtitle="General information, not medical advice."
+          onPress={() => notify('About Bloom', MEDICAL_DISCLAIMER)}
+        />
         <ListRow icon="shield" title="Privacy policy" onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} testID="privacy-policy-link" />
+        <ListRow icon="file-text" title="Terms of service" onPress={() => Linking.openURL(TERMS_URL)} testID="terms-link" />
         <ListRow icon="help-circle" title="Help & support" onPress={() => Linking.openURL(SUPPORT_URL)} />
         {__DEV__ ? (
           <ListRow

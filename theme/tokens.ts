@@ -5,8 +5,8 @@
  * elevation. Components never hard-code a hex value or a font size, so a
  * rebrand or a contrast fix is a change in one file.
  *
- * Direction: soft and feminine — blush whites, a raspberry-mauve brand colour,
- * flat deep berry hero cards for the one number that matters (no gradients),
+ * Direction: warm and feminine — blush pages, a raspberry brand colour,
+ * flat raspberry hero cards for the one number that matters (no gradients),
  * blush tints for supporting data, generous radii and floating surfaces.
  * Cycle phases use pastel rose, sage, peach and lilac, distinct enough from
  * the brand colour for the calendar to read at a glance.
@@ -47,6 +47,9 @@ export interface Colors {
   heroEnd: string;
   onHero: string;
   onHeroMuted: string;
+  /** Four neighbouring pinks for icon circles, so a row of shortcuts isn't one flat tone. Icons use onPinks. */
+  pinks: [string, string, string, string];
+  onPinks: string;
   /** Supporting cards use tintStart as a solid fill. */
   tintStart: string;
   tintEnd: string;
@@ -67,26 +70,28 @@ export interface Colors {
 }
 
 export const lightColors: Colors = {
-  background: '#FCF7F8',
+  background: '#FFF3F7',
   surface: '#FFFFFF',
-  surfaceMuted: '#F8EDF1',
-  border: '#F1E3E8',
-  borderStrong: '#9A7F89',
-  ink: '#2D1A24',
-  inkMuted: '#694F5B',
-  inkSubtle: '#7A616C',
-  primary: '#A23B6D',
-  primaryPressed: '#852D58',
+  surfaceMuted: '#FFE8F0',
+  border: '#F9D6E3',
+  borderStrong: '#A87389',
+  ink: '#34121F',
+  inkMuted: '#6E4355',
+  inkSubtle: '#7F5265',
+  primary: '#BC2766',
+  primaryPressed: '#98194F',
   onPrimary: '#FFFFFF',
-  primarySoft: '#FBE4EE',
-  onPrimarySoft: '#7A2550',
-  heroStart: '#5E1A43',
-  heroEnd: '#A33F6C',
+  primarySoft: '#FFD6E5',
+  onPrimarySoft: '#85164A',
+  heroStart: '#A51E5A',
+  heroEnd: '#BA336C',
   onHero: '#FFFFFF',
-  onHeroMuted: '#FBE0EB',
-  tintStart: '#FBE3EC',
-  tintEnd: '#FFF5F8',
-  focus: '#A23B6D',
+  onHeroMuted: '#FFE6EF',
+  pinks: ['#FFC2D4', '#FFD0E3', '#F9CDEB', '#FFDAD6'],
+  onPinks: '#85164A',
+  tintStart: '#FFDBE8',
+  tintEnd: '#FFEDF3',
+  focus: '#BC2766',
   success: '#2F7A4E',
   successSoft: '#E1F1E7',
   warning: '#8A5200',
@@ -96,10 +101,10 @@ export const lightColors: Colors = {
   dangerSoft: '#FDE7E4',
   onDangerSoft: '#8F1B12',
   overlay: 'rgba(45, 26, 36, 0.45)',
-  shadow: '#2D1A24',
-  switchOff: '#E3D3DA',
+  shadow: '#8A2451',
+  switchOff: '#EDC9D7',
   phase: {
-    menstrual: { solid: '#C8365A', soft: '#FDE4E9', onSoft: '#8E1F3C', onSolid: '#FFFFFF' },
+    menstrual: { solid: '#D02A52', soft: '#FFDDE4', onSoft: '#8E1F3C', onSolid: '#FFFFFF' },
     follicular: { solid: '#3E7A63', soft: '#E3F2EC', onSoft: '#2A5A47', onSolid: '#FFFFFF' },
     ovulatory: { solid: '#A85A18', soft: '#FDEBDD', onSoft: '#7A3E0C', onSolid: '#FFFFFF' },
     luteal: { solid: '#7A5BB5', soft: '#EFE8FA', onSoft: '#55388F', onSolid: '#FFFFFF' },
@@ -107,26 +112,28 @@ export const lightColors: Colors = {
 };
 
 export const darkColors: Colors = {
-  background: '#140D11',
-  surface: '#20161B',
-  surfaceMuted: '#2C1F26',
-  border: '#3A2A32',
-  borderStrong: '#9A8490',
-  ink: '#FAF0F4',
-  inkMuted: '#D4C1CA',
-  inkSubtle: '#B7A3AD',
-  primary: '#F29BC0',
-  primaryPressed: '#F7B6D1',
+  background: '#1B0A12',
+  surface: '#2A121D',
+  surfaceMuted: '#3B1A29',
+  border: '#512438',
+  borderStrong: '#B07F95',
+  ink: '#FFEFF5',
+  inkMuted: '#E6C3D1',
+  inkSubtle: '#C9A0B1',
+  primary: '#FF9AC0',
+  primaryPressed: '#FFB8D3',
   onPrimary: '#3A0D24',
-  primarySoft: '#3E1A2C',
-  onPrimarySoft: '#FAD0E2',
-  heroStart: '#4A1534',
-  heroEnd: '#7A2A56',
+  primarySoft: '#541D39',
+  onPrimarySoft: '#FFD3E3',
+  heroStart: '#8C1D50',
+  heroEnd: '#A52C64',
   onHero: '#FFFFFF',
-  onHeroMuted: '#F6D2E2',
-  tintStart: '#2E1A25',
-  tintEnd: '#22161C',
-  focus: '#F29BC0',
+  onHeroMuted: '#FFDCE9',
+  pinks: ['#6B2140', '#5E2245', '#57244F', '#642A30'],
+  onPinks: '#FFD9E6',
+  tintStart: '#431829',
+  tintEnd: '#30121E',
+  focus: '#FF9AC0',
   success: '#6CC58D',
   successSoft: '#16301F',
   warning: '#F0AE6A',
@@ -137,7 +144,7 @@ export const darkColors: Colors = {
   onDangerSoft: '#FFC4BE',
   overlay: 'rgba(0, 0, 0, 0.6)',
   shadow: '#000000',
-  switchOff: '#4A3A42',
+  switchOff: '#5E3447',
   phase: {
     menstrual: { solid: '#F27A94', soft: '#42192A', onSoft: '#FFC6D3', onSolid: '#1C0A10' },
     follicular: { solid: '#7CC7AA', soft: '#17302A', onSoft: '#B2E6D2', onSolid: '#0B1A15' },
@@ -156,6 +163,8 @@ export const TEXT_PAIRS: [keyof Colors, keyof Colors][] = [
   ['ink', 'surfaceMuted'],
   ['ink', 'tintStart'],
   ['ink', 'tintEnd'],
+  ['primary', 'tintStart'],
+  ['onPinks', 'primarySoft'],
   ['inkMuted', 'background'],
   ['inkMuted', 'surface'],
   ['inkMuted', 'surfaceMuted'],

@@ -8,6 +8,7 @@ import { Chip, ChipGroup } from '@/components/ui/Chip';
 import { CompactStepper, Segmented, TextField } from '@/components/ui/Controls';
 import { SectionHeader } from '@/components/ui/Feedback';
 import { ListGroup, ListRow } from '@/components/ui/ListRow';
+import { Disclosure } from '@/components/ui/Disclosure';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { isISODate, type ISODate } from '@/lib/cycle/dates';
@@ -136,7 +137,7 @@ export default function DailyLog() {
           testID="period-toggle"
           icon="droplet"
           title="Period day"
-          subtitle={isPeriodDay ? 'Counted as part of your period' : 'Turn on if you bled today'}
+          subtitle={isPeriodDay ? 'Counted as part of your period' : 'Turn on if you bled'}
           toggle={{ value: isPeriodDay, onChange: (on) => (on ? markPeriod() : actions.togglePeriodDay(date)) }}
           last
         />
@@ -181,7 +182,7 @@ export default function DailyLog() {
       {log?.symptoms.includes('cramps') ? (
         <Card style={{ marginTop: space.lg }} testID="cramps-detail">
           <Text variant="headline" style={{ marginBottom: space.sm }}>
-            How strong are the cramps?
+            How strong are they?
           </Text>
           <Segmented<PainLevel>
             label="Cramp strength"
@@ -204,7 +205,7 @@ export default function DailyLog() {
             ))}
           </ChipGroup>
           <View style={{ marginTop: space.lg, alignItems: 'flex-start' }}>
-            <Button label="Cramp relief ideas" icon="heart" variant="soft" onPress={() => router.push('/relief')} />
+            <Button label="Cramp relief" icon="heart" variant="soft" onPress={() => router.push('/relief')} />
           </View>
         </Card>
       ) : null}
@@ -232,116 +233,116 @@ export default function DailyLog() {
 
       <SectionHeader title="Medications" />
       {meds.length ? (
-        <>
-          <ChipGroup>
-            {meds.map((m) => (
-              <Chip
-                key={m.id}
-                label={m.dose ? `${m.name} · ${m.dose}` : m.name}
-                icon={medicationKind(m.kind).icon}
-                selected={log?.medsTaken?.includes(m.id)}
-                onPress={() => actions.toggleMedTaken(date, m.id)}
-                testID={`med-${m.id}`}
-              />
-            ))}
-          </ChipGroup>
-          <Text variant="footnote" tone="muted" style={{ marginTop: space.sm }}>
-            Tap what you took today.
-          </Text>
-        </>
+        <ChipGroup>
+          {meds.map((m) => (
+            <Chip
+              key={m.id}
+              label={m.dose ? `${m.name} · ${m.dose}` : m.name}
+              icon={medicationKind(m.kind).icon}
+              selected={log?.medsTaken?.includes(m.id)}
+              onPress={() => actions.toggleMedTaken(date, m.id)}
+              testID={`med-${m.id}`}
+            />
+          ))}
+        </ChipGroup>
       ) : (
         <View style={{ alignItems: 'flex-start' }}>
           <Button label="Add a medication" icon="plus" variant="soft" onPress={() => router.push('/medications/new')} />
         </View>
       )}
 
-      <SectionHeader title="Body & lifestyle" />
-      <Card testID="lifestyle">
-        <View style={styles.bodyRow}>
-          <View style={styles.flex}>
-            <Text variant="headline">Sleep</Text>
-            <Text variant="footnote" tone="muted">
-              Last night
-            </Text>
-          </View>
-          <CompactStepper
-            label="Hours of sleep last night"
-            value={log?.sleepHours}
-            start={7}
-            step={BODY_LIMITS.sleepHours.step}
-            min={BODY_LIMITS.sleepHours.min}
-            max={BODY_LIMITS.sleepHours.max}
-            format={formatHours}
-            onChange={(sleepHours) => actions.updateDay(date, { sleepHours })}
-            testID="sleep-stepper"
-          />
-        </View>
-        <View style={[styles.bodyRow, { marginTop: space.lg }]}>
-          <View style={styles.flex}>
-            <Text variant="headline">Water</Text>
-            <Text variant="footnote" tone="muted">
-              Glasses today
-            </Text>
-          </View>
-          <CompactStepper
-            label="Glasses of water today"
-            value={log?.water}
-            start={1}
-            min={BODY_LIMITS.water.min}
-            max={BODY_LIMITS.water.max}
-            onChange={(water) => actions.updateDay(date, { water })}
-            testID="water-stepper"
-          />
-        </View>
-        <Text variant="headline" style={{ marginTop: space.lg, marginBottom: space.sm }}>
-          Activity
-        </Text>
-        <Segmented<ExerciseLevel>
-          label="Activity"
-          options={EXERCISE_LEVELS}
-          value={log?.exercise}
-          onChange={(v) => actions.updateDay(date, { exercise: log?.exercise === v ? undefined : v })}
-        />
-        <View style={[styles.bodyRow, { marginTop: space.lg, gap: space.md, alignItems: 'flex-start' }]}>
-          <View style={styles.flex}>
-            <TextField
-              label={`Weight (${weightUnit(units)})`}
-              value={weight}
-              onChangeText={setWeight}
-              onBlur={saveWeight}
-              keyboardType="decimal-pad"
-              placeholder="Optional"
-              error={bodyError.weight}
-              testID="weight-field"
+      <Disclosure
+        title="Sleep, water, weight and more"
+        testID="lifestyle-toggle"
+        initiallyOpen={
+          log?.sleepHours !== undefined ||
+          log?.water !== undefined ||
+          log?.exercise !== undefined ||
+          log?.weightKg !== undefined ||
+          log?.temperatureC !== undefined
+        }
+      >
+        <Card testID="lifestyle">
+          <View style={styles.bodyRow}>
+            <View style={styles.flex}>
+              <Text variant="headline">Sleep</Text>
+            </View>
+            <CompactStepper
+              label="Hours of sleep last night"
+              value={log?.sleepHours}
+              start={7}
+              step={BODY_LIMITS.sleepHours.step}
+              min={BODY_LIMITS.sleepHours.min}
+              max={BODY_LIMITS.sleepHours.max}
+              format={formatHours}
+              onChange={(sleepHours) => actions.updateDay(date, { sleepHours })}
+              testID="sleep-stepper"
             />
           </View>
-          <View style={styles.flex}>
-            <TextField
-              label={`Temperature (${tempUnit(units)})`}
-              value={temp}
-              onChangeText={setTemp}
-              onBlur={saveTemp}
-              keyboardType="decimal-pad"
-              placeholder="Optional"
-              error={bodyError.temp}
-              testID="temp-field"
+          <View style={[styles.bodyRow, { marginTop: space.lg }]}>
+            <View style={styles.flex}>
+              <Text variant="headline">Water (glasses)</Text>
+            </View>
+            <CompactStepper
+              label="Glasses of water today"
+              value={log?.water}
+              start={1}
+              min={BODY_LIMITS.water.min}
+              max={BODY_LIMITS.water.max}
+              onChange={(water) => actions.updateDay(date, { water })}
+              testID="water-stepper"
             />
           </View>
-        </View>
-        <Text variant="footnote" tone="muted" style={{ marginTop: space.sm }}>
-          Temperature is for your own records. Bloom doesn’t use it to predict fertility.
-        </Text>
-      </Card>
+          <Text variant="headline" style={{ marginTop: space.lg, marginBottom: space.sm }}>
+            Activity
+          </Text>
+          <Segmented<ExerciseLevel>
+            label="Activity"
+            options={EXERCISE_LEVELS}
+            value={log?.exercise}
+            onChange={(v) => actions.updateDay(date, { exercise: log?.exercise === v ? undefined : v })}
+          />
+          <View style={[styles.bodyRow, { marginTop: space.lg, gap: space.md, alignItems: 'flex-start' }]}>
+            <View style={styles.flex}>
+              <TextField
+                label={`Weight (${weightUnit(units)})`}
+                value={weight}
+                onChangeText={setWeight}
+                onBlur={saveWeight}
+                keyboardType="decimal-pad"
+                placeholder="Optional"
+                error={bodyError.weight}
+                testID="weight-field"
+              />
+            </View>
+            <View style={styles.flex}>
+              <TextField
+                label={`Temperature (${tempUnit(units)})`}
+                value={temp}
+                onChangeText={setTemp}
+                onBlur={saveTemp}
+                keyboardType="decimal-pad"
+                placeholder="Optional"
+                error={bodyError.temp}
+                testID="temp-field"
+              />
+            </View>
+          </View>
+          <Text variant="footnote" tone="muted" style={{ marginTop: space.sm }}>
+            Temperature isn’t used to predict fertility.
+          </Text>
+        </Card>
+      </Disclosure>
 
-      <View style={{ height: space.xxl }} />
+      <View style={{ height: space.xl }} />
       <TextField
         label="Notes"
         value={note}
         onChangeText={setNote}
         onBlur={() => actions.updateDay(date, { note })}
-        placeholder="Anything else worth remembering about today?"
-        multiline
+        placeholder="Anything else worth remembering?"
         hint="Private and encrypted on this phone."
+        multiline
       />
     </Screen>
   );

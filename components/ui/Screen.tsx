@@ -7,6 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme';
 import { MIN_TOUCH } from '@/theme/tokens';
 
+import { BloomMark } from '@/components/brand/Brand';
+
 import { TAB_BAR_CLEARANCE } from './TabBar';
 
 import { Text } from './Text';
@@ -30,11 +32,16 @@ export interface ScreenProps {
   scroll?: boolean;
   /** Leaves room for the floating tab bar. */
   withTabBar?: boolean;
+  /** On tab screens, lets the first card overlap the pink header. */
+  overlap?: boolean;
   /** Replaces the default title block, e.g. a greeting row with an avatar. */
   header?: ReactNode;
   keyboardShouldPersistTaps?: ScrollViewProps['keyboardShouldPersistTaps'];
   testID?: string;
 }
+
+/** How far the pink header reaches above the page. */
+const OVERSCROLL = 400;
 
 export function Screen({
   children,
@@ -48,11 +55,12 @@ export function Screen({
   footer,
   scroll = true,
   withTabBar,
+  overlap,
   header,
   keyboardShouldPersistTaps = 'handled',
   testID,
 }: ScreenProps) {
-  const { colors, space, elevation, scheme } = useTheme();
+  const { colors, radii, space, elevation, scheme } = useTheme();
   const insets = useSafeAreaInsets();
   const [keyboardUp, setKeyboardUp] = useState(false);
   // Lift the content by the keyboard's height above the bottom of the
@@ -109,7 +117,35 @@ export function Screen({
 
   const body = (
     <>
-      {header ? <View style={{ marginTop: space.lg, marginBottom: space.xl }}>{header}</View> : heading}
+      {withTabBar ? (
+        // Tab screens open on a pink panel. The extra height above it fills
+        // the space when the page is pulled down past its top.
+        <View
+          style={{
+            marginHorizontal: -space.gutter,
+            paddingHorizontal: space.gutter,
+            marginTop: -OVERSCROLL,
+            paddingTop: OVERSCROLL + (header ? space.lg : 0),
+            paddingBottom: overlap ? space.huge : space.xs,
+            marginBottom: overlap ? -(space.huge - space.xs) : space.xl,
+            backgroundColor: colors.tintStart,
+            borderBottomLeftRadius: radii.xl,
+            borderBottomRightRadius: radii.xl,
+            overflow: 'hidden',
+          }}
+        >
+          {header ? null : (
+            <View pointerEvents="none" style={[styles.petals, { bottom: overlap ? space.xxxl + space.sm : 0 }]} accessibilityElementsHidden>
+              <BloomMark size={84} color={colors.pinks[0]} leafColor={colors.pinks[1]} />
+            </View>
+          )}
+          {header ? <View style={{ marginBottom: space.xl }}>{header}</View> : <View style={styles.besidePetals}>{heading}</View>}
+        </View>
+      ) : header ? (
+        <View style={{ marginTop: space.lg, marginBottom: space.xl }}>{header}</View>
+      ) : (
+        heading
+      )}
       {children}
     </>
   );
@@ -122,6 +158,7 @@ export function Screen({
         { backgroundColor: colors.background, paddingTop: nav === 'close' && Platform.OS === 'ios' ? space.md : insets.top },
       ]}
     >
+      {withTabBar ? <View style={[styles.statusBand, { height: insets.top, backgroundColor: colors.tintStart }]} /> : null}
       {nav ? (
         <View style={[styles.nav, { paddingHorizontal: space.md, paddingTop: space.xs }]}>
           <Pressable
@@ -188,6 +225,9 @@ export function Screen({
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  statusBand: { position: 'absolute', top: 0, left: 0, right: 0 },
+  besidePetals: { paddingRight: 72 },
+  petals: { position: 'absolute', right: -6, opacity: 0.7 },
   nav: { flexDirection: 'row', alignItems: 'center', minHeight: MIN_TOUCH },
   navButton: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
   navCircle: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },

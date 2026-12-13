@@ -11,6 +11,8 @@ export interface PhaseContent {
   label: string;
   short: string;
   summary: string;
+  /** What someone may notice now, for the Today screen. */
+  feel: string;
   body: string;
   ideas: string[];
 }
@@ -20,6 +22,7 @@ export const PHASES: Record<Phase, PhaseContent> = {
     label: 'Menstrual phase',
     short: 'Period',
     summary: 'Your period — the start of a new cycle.',
+    feel: 'Cramps and tiredness are common now. Warmth and rest can help.',
     body: 'The lining of the uterus is shed. Oestrogen and progesterone are at their lowest, which is why some people feel tired or crampy in the first days.',
     ideas: [
       'Warmth helps many people with cramps — a heat pad or a warm bath.',
@@ -31,6 +34,7 @@ export const PHASES: Record<Phase, PhaseContent> = {
     label: 'Follicular phase',
     short: 'Follicular',
     summary: 'Oestrogen rises as your body prepares to release an egg.',
+    feel: 'Many people notice more energy and a brighter mood around now.',
     body: 'After your period, rising oestrogen thickens the uterine lining. Many people notice their energy and mood lift during these days, though everyone is different.',
     ideas: [
       'If you feel more energetic, it can be a good time to try something new.',
@@ -41,6 +45,7 @@ export const PHASES: Record<Phase, PhaseContent> = {
     label: 'Ovulation (estimated)',
     short: 'Ovulation',
     summary: 'An egg is likely to be released around now.',
+    feel: 'You’re likely ovulating around now. Stretchier discharge is normal.',
     body: 'Ovulation usually happens about 14 days before your next period. Some people notice clearer, stretchier discharge or a mild one-sided ache. This is an estimate based on your cycle history, not a measurement.',
     ideas: [
       'Changes in cervical mucus are a natural sign of ovulation you can learn to recognise.',
@@ -51,6 +56,7 @@ export const PHASES: Record<Phase, PhaseContent> = {
     label: 'Luteal phase',
     short: 'Luteal',
     summary: 'Progesterone rises, then falls before your next period.',
+    feel: 'Bloating, cravings or mood changes are common before a period.',
     body: 'After ovulation, progesterone rises. In the days before a period, some people notice bloating, tender breasts, cravings or mood changes — often called PMS.',
     ideas: [
       'Regular meals and limiting salt and caffeine may ease bloating for some people.',

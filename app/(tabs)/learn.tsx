@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { FeatherName } from '@/components/ui/Button';
 import { Chip, ChipGroup } from '@/components/ui/Chip';
 import { GradientCard } from '@/components/ui/GradientCard';
+import { ListGroup, ListRow } from '@/components/ui/ListRow';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { ARTICLES, articleBySlug, type Article, type ArticleCategory } from '@/lib/content/articles';
@@ -80,7 +81,7 @@ export default function Learn() {
   const list = (category ? ARTICLES.filter((a) => a.category === category) : ARTICLES).filter((a) => category || a.slug !== FEATURED);
 
   return (
-    <Screen withTabBar title="Learn" subtitle="Clear, sourced guidance on menstrual health." testID="learn">
+    <Screen withTabBar title="Learn" subtitle="Short, trusted reads about your body." overlap testID="learn">
       {!category ? (
         <GradientCard
           onPress={() => router.push(`/learn/${featured.slug}`)}
@@ -115,28 +116,7 @@ export default function Learn() {
             <View style={{ flex: 1, marginRight: space.md }}>
               <Text variant="headline">Ask Bloom Assistant</Text>
               <Text variant="footnote" tone="muted" style={{ marginTop: 2 }}>
-                Private answers about periods, symptoms and pregnancy, right on your phone
-              </Text>
-            </View>
-            <ArrowCircle bg={colors.primary} fg={colors.onPrimary} />
-          </View>
-        </GradientCard>
-      ) : null}
-
-      {!category ? (
-        <GradientCard
-          variant="tint"
-          onPress={() => router.push('/pregnancy')}
-          accessibilityLabel="Pregnancy. Trying to conceive, tips for each trimester and when to go to hospital."
-          style={{ marginBottom: space.xl }}
-          testID="learn-pregnancy"
-        >
-          <View style={styles.tileFooter}>
-            <Feather name="heart" size={22} color={colors.primary} style={{ marginRight: space.md }} />
-            <View style={{ flex: 1, marginRight: space.md }}>
-              <Text variant="headline">Pregnancy</Text>
-              <Text variant="footnote" tone="muted" style={{ marginTop: 2 }}>
-                Trying to conceive, tips for each trimester and when to go to hospital
+                Periods, pain, moods or pregnancy. It’s private.
               </Text>
             </View>
             <ArrowCircle bg={colors.primary} fg={colors.onPrimary} />
@@ -157,40 +137,31 @@ export default function Learn() {
         ))}
       </View>
 
-      <GradientCard
-        variant="tint"
-        onPress={() => router.push('/relief')}
-        accessibilityLabel="Cramp relief. A breathing exercise, gentle stretches and what helps you."
-        style={{ marginTop: space.xl }}
-        testID="learn-relief"
-      >
-        <View style={styles.tileFooter}>
-          <View style={{ flex: 1, marginRight: space.md }}>
-            <Text variant="headline">Cramp relief</Text>
-            <Text variant="footnote" tone="muted" style={{ marginTop: 2 }}>
-              Breathing, gentle stretches and what helps you
-            </Text>
-          </View>
-          <ArrowCircle bg={colors.primary} fg={colors.onPrimary} />
-        </View>
-      </GradientCard>
-
-      <GradientCard
-        variant="tint"
-        onPress={() => router.push(`/learn/${care.slug}`)}
-        accessibilityLabel={`${care.title}. ${care.summary}`}
-        style={{ marginTop: space.md }}
-      >
-        <View style={styles.tileFooter}>
-          <View style={{ flex: 1, marginRight: space.md }}>
-            <Text variant="headline">Not sure if something’s normal?</Text>
-            <Text variant="footnote" tone="muted" style={{ marginTop: 2 }}>
-              When to talk to a healthcare professional
-            </Text>
-          </View>
-          <ArrowCircle bg={colors.primary} fg={colors.onPrimary} />
-        </View>
-      </GradientCard>
+      <View style={{ marginTop: space.xl }}>
+        <ListGroup flush>
+          <ListRow
+            icon="heart"
+            title="Pregnancy"
+            subtitle="Trying, each trimester, when to go to hospital"
+            onPress={() => router.push('/pregnancy')}
+            testID="learn-pregnancy"
+          />
+          <ListRow
+            icon="wind"
+            title="Cramp relief"
+            subtitle="Breathing, stretches and other ideas"
+            onPress={() => router.push('/relief')}
+            testID="learn-relief"
+          />
+          <ListRow
+            icon="alert-circle"
+            title="Is this normal?"
+            subtitle="Signs you should see a doctor or nurse"
+            onPress={() => router.push(`/learn/${care.slug}`)}
+            last
+          />
+        </ListGroup>
+      </View>
     </Screen>
   );
 }

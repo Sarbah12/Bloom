@@ -67,9 +67,8 @@ export default function CalendarScreen() {
     <Screen withTabBar title="Calendar" subtitle={editing ? undefined : 'Tap a day to see or log it.'} testID="calendar">
       {editing ? (
         <GradientCard variant="tint" style={{ marginBottom: space.lg }}>
-          <Text variant="title3">Editing period days</Text>
-          <Text variant="callout" tone="muted" style={{ marginTop: space.xs, marginBottom: space.lg }}>
-            Tap each day you bled. Tap a marked day again to remove it.
+          <Text variant="headline" style={{ marginBottom: space.lg }}>
+            Tap each day you bled. Tap again to remove it.
           </Text>
           <Button testID="finish-editing" label="Done" icon="check" onPress={() => setEditing(false)} />
         </GradientCard>
@@ -142,11 +141,7 @@ export default function CalendarScreen() {
             </Text>
           ) : null}
 
-          {future ? (
-            <Text variant="footnote" tone="muted" style={{ marginTop: space.md }}>
-              You can log this day once it arrives.
-            </Text>
-          ) : (
+          {future ? null : (
             <View
               style={{
                 flexDirection: 'row',

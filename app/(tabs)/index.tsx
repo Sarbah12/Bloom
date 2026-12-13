@@ -2,9 +2,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { CycleRing } from '@/components/cycle/CycleRing';
 import { HeroRing } from '@/components/cycle/HeroRing';
-import { PhaseBadge } from '@/components/cycle/PhaseBadge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Chip, ChipGroup } from '@/components/ui/Chip';
@@ -19,7 +17,7 @@ import { CONFIDENCE_LABEL, periodHeadsUp, suggestionsForToday } from '@/lib/cont
 import { findDeviations } from '@/lib/cycle/changes';
 import { findPatterns } from '@/lib/cycle/patterns';
 import { CONTRACEPTION_DISCLAIMER, PHASES } from '@/lib/content/phases';
-import { addDays, diffDays } from '@/lib/cycle/dates';
+import { addDays } from '@/lib/cycle/dates';
 import { medicationKind, moodLabel, symptomLabel } from '@/lib/data/catalog';
 import { activeMeds } from '@/lib/data/meds';
 import { usePartnerLinks } from '@/lib/supabase/partner';
@@ -35,7 +33,7 @@ function Header({ name }: { name?: string }) {
   return (
     <View>
       <View style={styles.headerRow}>
-        <View style={[styles.avatar, { backgroundColor: colors.primarySoft }]} accessibilityElementsHidden importantForAccessibility="no">
+        <View style={[styles.avatar, { backgroundColor: colors.surface }]} accessibilityElementsHidden importantForAccessibility="no">
           {name ? (
             <Text variant="title2" color={colors.onPrimarySoft}>
               {name.trim()[0]?.toUpperCase()}
@@ -62,11 +60,13 @@ function Header({ name }: { name?: string }) {
           <Feather name="bell" size={20} color={colors.ink} />
         </Pressable>
       </View>
-      <Text variant="callout" tone="muted" style={{ marginTop: space.lg }}>
-        {greeting()},
-      </Text>
-      <Text variant="display" heading>
-        {name || 'Your cycle, understood.'}
+      {name ? (
+        <Text variant="callout" tone="muted" style={{ marginTop: space.lg }}>
+          {greeting()},
+        </Text>
+      ) : null}
+      <Text variant="display" heading style={name ? null : { marginTop: space.lg }}>
+        {name || greeting()}
       </Text>
     </View>
   );
@@ -79,8 +79,8 @@ function SaveWarning() {
   return (
     <View style={{ marginBottom: space.lg }}>
       <Notice tone="care" title="Your latest changes aren’t saved yet">
-        Bloom couldn’t write to this phone’s secure storage. Keep the app open — it will try again automatically. If this keeps happening,
-        restart your phone.
+        Bloom couldn’t write to this phone’s secure storage. Keep the app open and it will try again. If this keeps happening, restart your
+        phone.
       </Notice>
     </View>
   );
@@ -98,44 +98,46 @@ export default function Home() {
   const openLog = () => router.push(`/log/${today}`);
   const pregnancy = usePregnancy();
 
+  const loggedToday = [...(todayLog?.symptoms.map(symptomLabel) ?? []), ...(todayLog?.moods.map(moodLabel) ?? [])];
+
   const quick = (
     <Card style={{ marginTop: space.lg }}>
-      <Text variant="title3" style={{ marginBottom: space.lg }}>
-        Quick log
+      <Text variant="title3">{todayLog ? 'Today’s check-in' : 'How are you today?'}</Text>
+      <Text variant="callout" tone="muted" numberOfLines={2} style={{ marginTop: 2, marginBottom: space.lg }}>
+        {loggedToday.length ? loggedToday.join(', ') : 'A quick check-in helps Bloom learn your cycle.'}
       </Text>
       <QuickActions>
         <QuickAction icon="droplet" label="Period" onPress={openLog} active={analysis.today?.isPeriodDay} testID="quick-period" />
-        <QuickAction icon="activity" label="Symptoms" onPress={openLog} active={!!todayLog?.symptoms.length} />
-        <QuickAction icon="smile" label="Mood" onPress={openLog} active={!!todayLog?.moods.length} />
-        <QuickAction icon="book" label="Journal" onPress={() => router.push('/journal')} />
+        <QuickAction icon="activity" label="Symptoms" shade={1} onPress={openLog} active={!!todayLog?.symptoms.length} />
+        <QuickAction icon="smile" label="Mood" shade={2} onPress={openLog} active={!!todayLog?.moods.length} />
+        <QuickAction icon="book" label="Journal" shade={3} onPress={() => router.push('/journal')} />
       </QuickActions>
+      <Button
+        testID="log-today"
+        label={todayLog ? 'Edit check-in' : 'Check in'}
+        fullWidth
+        style={{ marginTop: space.lg }}
+        onPress={openLog}
+      />
     </Card>
   );
 
   if (!analysis.hasHistory) {
     return (
-      <Screen withTabBar header={<Header name={name} />} testID="home">
+      <Screen withTabBar header={<Header name={name} />} overlap testID="home">
         <SaveWarning />
         <JourneyCard style={{ marginBottom: space.lg }} />
         {pregnancy ? null : (
           <GradientCard>
-            <Text variant="eyebrow" color={colors.onHeroMuted}>
-              Let’s begin
-            </Text>
-            <Text variant="title1" color={colors.onHero} style={{ marginTop: space.sm }}>
-              Log a period to see your estimates
+            <Text variant="title1" color={colors.onHero}>
+              When did your last period start?
             </Text>
             <Text variant="callout" color={colors.onHeroMuted} style={{ marginTop: space.sm, marginBottom: space.xl }}>
-              Once Bloom knows when your last period started, it can estimate your next one, your phase and your fertile window.
+              Bloom uses it to estimate your next period and where you are in your cycle.
             </Text>
             <View style={{ gap: space.sm }}>
-              <Button label="My period started today" icon="droplet" variant="inverse" onPress={() => actions.startPeriod(today)} />
-              <Button
-                label="Add an earlier period"
-                variant="ghost"
-                style={{ borderColor: colors.onHeroMuted }}
-                onPress={() => router.push('/(tabs)/calendar')}
-              />
+              <Button label="It started today" icon="droplet" variant="inverse" onPress={() => actions.startPeriod(today)} />
+              <Button label="Pick a date" variant="onHero" onPress={() => router.push('/(tabs)/calendar')} />
             </View>
           </GradientCard>
         )}
@@ -149,15 +151,15 @@ export default function Home() {
   const current = analysis.projections[0];
   const stats = analysis.stats;
   const recent = [0, 1, 2].map((d) => data.days[addDays(today, -d)]).filter(Boolean);
-  const suggestions = suggestionsForToday(analysis, recent);
+  const suggestions = suggestionsForToday(analysis, recent).slice(0, 1);
   const entries = Object.values(data.days);
-  const deviations = findDeviations(analysis, entries, today, (d) => formatDate(d));
+  // Home shows only what may need care; Insights has the rest.
+  const deviations = findDeviations(analysis, entries, today, (d) => formatDate(d)).filter((f) => f.level === 'care');
   const headsUp = periodHeadsUp(findPatterns(entries, analysis), analysis);
   const crampsToday = !!todayLog?.symptoms.includes('cramps');
   const meds = activeMeds(data.medications);
   const showRelief = crampsToday || (status.isPeriodDay && entries.some((d) => d.symptoms.includes('cramps')));
   const upcomingFertile = analysis.projections.find((p) => p.fertileEnd >= today);
-  const ovulationDay = diffDays(current.start, current.ovulation) + 1;
 
   let hero: { eyebrow: string; number: string; unit: string; sub: string };
   if (status.isPeriodDay) {
@@ -213,7 +215,6 @@ export default function Home() {
   ) : null;
 
   const overview: { label: string; value: string; sub: string; dot?: string }[] = [
-    { label: 'Cycle day', value: String(status.cycleDay), sub: `of ~${stats.averageCycleLength}` },
     {
       label: 'Phase',
       value: status.phase ? PHASES[status.phase].short : '—',
@@ -230,7 +231,7 @@ export default function Home() {
   ];
 
   return (
-    <Screen withTabBar header={<Header name={name} />} testID="home">
+    <Screen withTabBar header={<Header name={name} />} overlap testID="home">
       <SaveWarning />
       {pregnancy ? (
         <JourneyCard />
@@ -259,7 +260,7 @@ export default function Home() {
             </View>
             <HeroRing day={status.cycleDay} length={stats.averageCycleLength} />
           </View>
-          {status.isPeriodDay ? null : (
+          {status.isPeriodDay || analysis.confidence !== 'low' ? null : (
             <View style={[styles.pill, { borderRadius: radii.pill, borderColor: colors.onHeroMuted, marginTop: space.md }]}>
               <Feather name="compass" size={13} color={colors.onHero} />
               <Text variant="caption" color={colors.onHero} maxFontSizeMultiplier={1.3} style={{ marginLeft: 6 }}>
@@ -275,7 +276,7 @@ export default function Home() {
       <GradientCard variant="tint" style={{ marginTop: space.lg }}>
         <View style={[styles.rowBetween, { marginBottom: space.lg, gap: space.sm }]}>
           <Text variant="title3" style={styles.flex}>
-            Cycle overview
+            Where you are
           </Text>
           <Pressable
             onPress={() => router.push('/(tabs)/insights')}
@@ -321,50 +322,14 @@ export default function Home() {
             </View>
           ))}
         </View>
+        <Text variant="callout" style={{ marginTop: space.lg }}>
+          {status.phase
+            ? PHASES[status.phase].feel
+            : 'This cycle is running longer than your average, so Bloom isn’t estimating a phase.'}
+        </Text>
       </GradientCard>
 
       {quick}
-
-      <Card style={{ marginTop: space.lg }}>
-        <View style={styles.rowBetween}>
-          <Text variant="title3">Today</Text>
-          <Text variant="caption" tone="muted">
-            {formatDate(today, 'weekday')}
-          </Text>
-        </View>
-        <View style={[styles.statsRow, { marginTop: space.md, marginBottom: space.lg }]}>
-          <View
-            style={styles.stat}
-            accessible
-            accessibilityLabel={`Mood: ${todayLog?.moods.length ? todayLog.moods.map(moodLabel).join(', ') : 'not logged'}`}
-          >
-            <Text variant="caption" tone="muted">
-              Mood
-            </Text>
-            <Text variant="headline" tone={todayLog?.moods.length ? 'default' : 'muted'} numberOfLines={2} style={{ marginTop: space.xs }}>
-              {todayLog?.moods.length ? todayLog.moods.map(moodLabel).join(', ') : 'Not logged'}
-            </Text>
-          </View>
-          <View
-            style={[styles.stat, { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.border, paddingLeft: space.md }]}
-            accessible
-            accessibilityLabel={`Symptoms: ${todayLog?.symptoms.length ? todayLog.symptoms.map(symptomLabel).join(', ') : 'not logged'}`}
-          >
-            <Text variant="caption" tone="muted">
-              Symptoms
-            </Text>
-            <Text
-              variant="headline"
-              tone={todayLog?.symptoms.length ? 'default' : 'muted'}
-              numberOfLines={2}
-              style={{ marginTop: space.xs }}
-            >
-              {todayLog?.symptoms.length ? todayLog.symptoms.map(symptomLabel).join(', ') : 'Not logged'}
-            </Text>
-          </View>
-        </View>
-        <Button testID="log-today" label={todayLog ? 'Edit today’s check-in' : 'Log today’s check-in'} arrow fullWidth onPress={openLog} />
-      </Card>
 
       {seeing.length ? (
         <GradientCard
@@ -381,7 +346,7 @@ export default function Home() {
             <View style={styles.flex}>
               <Text variant="title3">{seeing[0].owner_label || 'Your partner'}</Text>
               <Text variant="callout" tone="muted" style={{ marginTop: 2 }}>
-                Their cycle and how you can support them
+                Their cycle and how you can help
               </Text>
             </View>
             <Feather name="chevron-right" size={20} color={colors.inkMuted} />
@@ -392,7 +357,7 @@ export default function Home() {
       {meds.length ? (
         <Card style={{ marginTop: space.lg }} testID="home-meds">
           <View style={styles.rowBetween}>
-            <Text variant="title3">Today’s medications</Text>
+            <Text variant="title3">Medications</Text>
             <Pressable accessibilityRole="link" onPress={() => router.push('/medications')} hitSlop={12}>
               <Text variant="callout" tone="primary">
                 Manage
@@ -453,7 +418,7 @@ export default function Home() {
                   <View style={styles.flex}>
                     <Text variant="headline">{label}</Text>
                     <Text variant="footnote" color={missed ? colors.warning : colors.inkMuted}>
-                      {missed ? `${missed} not ticked this pack — see what to do` : m.name}
+                      {missed ? `${missed} not ticked — see what to do` : m.name}
                     </Text>
                   </View>
                   <Feather name="chevron-right" size={20} color={colors.inkMuted} />
@@ -478,7 +443,7 @@ export default function Home() {
             <View style={styles.flex}>
               <Text variant="title3">{crampsToday ? 'Cramps today?' : 'Cramp relief'}</Text>
               <Text variant="callout" tone="muted" style={{ marginTop: 2 }}>
-                A 1-minute breathing exercise, gentle stretches and what has helped you before.
+                Breathing, stretches and what has helped you
               </Text>
             </View>
             <Feather name="chevron-right" size={20} color={colors.inkMuted} />
@@ -502,41 +467,6 @@ export default function Home() {
         </Card>
       ) : null}
 
-      <Card style={{ marginTop: space.lg }}>
-        <Text variant="title3" style={{ marginBottom: space.lg }}>
-          Your cycle
-        </Text>
-        <View style={styles.center}>
-          <CycleRing
-            size={176}
-            cycleLength={stats.averageCycleLength}
-            periodLength={diffDays(current.start, current.periodEnd) + 1}
-            ovulationDay={ovulationDay}
-            cycleDay={status.cycleDay}
-            accessibilityLabel={`Day ${status.cycleDay} of an estimated ${stats.averageCycleLength}-day cycle${status.phase ? `, ${PHASES[status.phase].label}` : ''}`}
-          >
-            <Text variant="title1" align="center">
-              Day {status.cycleDay}
-            </Text>
-            <Text variant="caption" tone="muted" align="center">
-              of your cycle
-            </Text>
-          </CycleRing>
-        </View>
-        {status.phase ? (
-          <View style={{ marginTop: space.lg, alignItems: 'center' }}>
-            <PhaseBadge phase={status.phase} estimated={status.phase !== 'menstrual'} />
-            <Text variant="callout" tone="muted" align="center" style={{ marginTop: space.sm }}>
-              {PHASES[status.phase].summary}
-            </Text>
-          </View>
-        ) : (
-          <Text variant="callout" tone="muted" align="center" style={{ marginTop: space.lg }}>
-            This cycle is running longer than your average, so Bloom isn’t estimating a phase.
-          </Text>
-        )}
-      </Card>
-
       {analysis.notices.length || deviations.length ? (
         <>
           <SectionHeader title="Worth knowing" />
@@ -555,7 +485,7 @@ export default function Home() {
 
       {suggestions.length ? (
         <>
-          <SectionHeader title="For you today" />
+          <SectionHeader title="Tip for today" />
           <View style={{ gap: space.md }}>
             {suggestions.map((s) => (
               <Card key={s.title}>
@@ -591,7 +521,6 @@ const styles = StyleSheet.create({
   stat: { flex: 1, minWidth: 0, paddingRight: 8 },
   shrink: { flexShrink: 1 },
   dot: { width: 10, height: 10, borderRadius: 5, marginRight: 6 },
-  center: { alignItems: 'center' },
   flex: { flex: 1 },
   reliefIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

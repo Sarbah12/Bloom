@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { Notice } from '@/components/ui/Feedback';
 import { ListGroup, ListRow } from '@/components/ui/ListRow';
+import { PrivacyPolicyLink } from '@/components/ui/PrivacyPolicyLink';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { useData } from '@/lib/data/store';
@@ -54,12 +55,7 @@ export default function Privacy() {
   };
 
   return (
-    <Screen
-      nav="back"
-      title="Privacy"
-      subtitle="Menstrual and reproductive health records are deeply personal. Here's how Bloom protects yours."
-      testID="privacy"
-    >
+    <Screen nav="back" title="Privacy" subtitle="How Bloom protects what you log." testID="privacy">
       {!vaultIsDeviceSecure ? (
         <View style={{ marginBottom: space.xl }}>
           <Notice tone="care" title="Browser preview">
@@ -108,6 +104,7 @@ export default function Privacy() {
         ) : null}
         <ListRow icon="bar-chart-2" title="Usage analytics" value="None collected" last />
       </ListGroup>
+      <PrivacyPolicyLink />
     </Screen>
   );
 }

@@ -12,9 +12,9 @@ export const CONFIDENCE_LABEL: Record<Confidence, string> = {
 };
 
 const TIMING_TEXT: Record<Pattern['timing'], string> = {
-  'during-period': 'Usually during your period',
-  'before-period': 'Usually in the 5 days before your period',
-  'mid-cycle': 'Usually around estimated ovulation',
+  'during-period': 'During your period',
+  'before-period': 'Before your period',
+  'mid-cycle': 'Around estimated ovulation',
 };
 
 /** Which phase colour marks a pattern's timing. */
@@ -68,7 +68,7 @@ export function periodHeadsUp(patterns: Pattern[], analysis: CycleAnalysis): { t
   const names = before.map((p) => (p.kind === 'symptom' ? symptomLabel(p.key).toLowerCase() : `feeling ${moodLabel(p.key).toLowerCase()}`));
   const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
   return {
-    title: `Your period is due in about ${next.daysUntil} ${next.daysUntil === 1 ? 'day' : 'days'}`,
-    body: `In the days before your period you often log ${list}. Plan in a little extra rest, and look back at what helped last time.`,
+    title: `Period due in about ${next.daysUntil} ${next.daysUntil === 1 ? 'day' : 'days'}`,
+    body: `You often log ${list} around now.`,
   };
 }

@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/Button';
 import { Chip, ChipGroup } from '@/components/ui/Chip';
 import { Stepper, TextField } from '@/components/ui/Controls';
 import { Notice } from '@/components/ui/Feedback';
+import { PrivacyPolicyLink } from '@/components/ui/PrivacyPolicyLink';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { CONTRACEPTION_DISCLAIMER, MEDICAL_DISCLAIMER } from '@/lib/content/phases';
@@ -85,25 +86,25 @@ export default function Onboarding() {
   if (step === 'welcome') {
     return (
       <View testID="onboarding-welcome" style={[styles.flex, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-        <ScrollView contentContainerStyle={{ paddingHorizontal: space.gutter, paddingTop: space.huge, paddingBottom: space.xl }}>
-          <View style={{ alignItems: 'center', marginBottom: space.xxxl }}>
-            <BloomBadge size={88} />
-            <View style={{ marginTop: space.xl }}>
-              <Wordmark height={56} />
+        <ScrollView contentContainerStyle={{ paddingHorizontal: space.gutter, paddingTop: space.xl, paddingBottom: space.xl }}>
+          <View style={{ alignItems: 'center', marginBottom: space.xxl }}>
+            <BloomBadge size={72} />
+            <View style={{ marginTop: space.md }}>
+              <Wordmark height={48} />
             </View>
             <Text variant="title1" heading align="center" style={{ marginTop: space.lg }}>
               Your cycle, understood.
             </Text>
-            <Text variant="body" tone="muted" align="center" style={{ marginTop: space.md, maxWidth: 320 }}>
-              Track your period, symptoms and mood, and see how your cycle shapes how you feel — privately.
+            <Text variant="body" tone="muted" align="center" style={{ marginTop: space.sm, maxWidth: 300 }}>
+              Track your period, symptoms and mood, and know what to expect next.
             </Text>
           </View>
           {[
-            { icon: 'lock' as const, title: 'Private by design', body: 'Encrypted on this phone. No account needed.' },
-            { icon: 'eye-off' as const, title: 'Never sold, never used for ads', body: 'Your health data is yours. Full stop.' },
-            { icon: 'compass' as const, title: 'Honest estimates', body: 'Predictions adapt to you and show how sure they are.' },
+            { icon: 'lock' as const, title: 'Private', body: 'Encrypted on this phone. No account needed.' },
+            { icon: 'eye-off' as const, title: 'Yours alone', body: 'Never sold, and no ads.' },
+            { icon: 'compass' as const, title: 'Learns your cycle', body: 'Estimates improve as you log.' },
           ].map((p) => (
-            <View key={p.title} style={[styles.promise, { gap: space.lg, marginBottom: space.lg }]}>
+            <View key={p.title} style={[styles.promise, { alignItems: 'center', gap: space.lg, marginBottom: space.lg }]}>
               <View style={[styles.promiseIcon, { backgroundColor: colors.primarySoft }]}>
                 <Feather name={p.icon} size={18} color={colors.onPrimarySoft} />
               </View>
@@ -164,7 +165,7 @@ export default function Onboarding() {
           When did your last period start?
         </Text>
         <Text variant="callout" tone="muted" style={{ marginTop: space.sm, marginBottom: space.xl }}>
-          Tap the first day of bleeding. An approximate date is fine — you can change it later.
+          Tap the first day you bled. A rough date is fine, you can change it later.
         </Text>
         <MonthHeader month={month} onChange={setMonth} maxMonth={monthOf(today)} minMonth={addMonths(monthOf(today), -6)} />
         <MonthCalendar
@@ -209,11 +210,10 @@ export default function Onboarding() {
       >
         {progress}
         <Text variant="title1" heading>
-          Tell us about your usual cycle
+          Your usual cycle
         </Text>
         <Text variant="callout" tone="muted" style={{ marginTop: space.sm, marginBottom: space.xxl }}>
-          A cycle runs from the first day of one period to the day before the next. Not sure? Leave the usual values — Bloom learns from
-          what you log.
+          Your cycle is the days from the start of one period to the start of the next. Not sure? Leave these, and Bloom will learn.
         </Text>
         <Text variant="headline" align="center" style={{ marginBottom: space.md }}>
           Cycle length
@@ -246,10 +246,10 @@ export default function Onboarding() {
       >
         {progress}
         <Text variant="title1" heading>
-          What would you like Bloom to help with?
+          What can Bloom help with?
         </Text>
         <Text variant="callout" tone="muted" style={{ marginTop: space.sm, marginBottom: space.xl }}>
-          Choose any that apply. This shapes the insights you see.
+          Choose any that apply.
         </Text>
         <ChipGroup>
           {GOALS.map((g) => (
@@ -271,7 +271,6 @@ export default function Onboarding() {
           autoComplete="given-name"
           textContentType="givenName"
           returnKeyType="done"
-          hint="Only used for your greeting. Stays on this phone."
         />
       </Screen>
     );
@@ -286,17 +285,15 @@ export default function Onboarding() {
     >
       {progress}
       <Text variant="title1" heading>
-        Your privacy, your choice
+        Your privacy comes first
       </Text>
-      <Text variant="callout" tone="muted" style={{ marginTop: space.sm, marginBottom: space.xl }}>
-        Everything you log is encrypted and stays on this phone. You can export or delete it at any time.
-      </Text>
+      <View style={{ height: space.xl }} />
       <View style={{ gap: space.md, marginBottom: space.xl }}>
         {[
-          { icon: 'smartphone' as const, text: 'Stored only on this phone, encrypted with a key held in its secure keychain.' },
-          { icon: 'bar-chart-2' as const, text: 'No analytics, no advertising trackers, nothing sold.' },
-          { icon: 'bell-off' as const, text: 'Reminders are discreet — lock-screen text never mentions periods.' },
-          { icon: 'cloud-off' as const, text: 'Cloud backup and the AI assistant stay off unless you turn them on and agree.' },
+          { icon: 'smartphone' as const, text: 'What you log is encrypted and stays on this phone. Export or delete it any time.' },
+          { icon: 'bar-chart-2' as const, text: 'No ads, no tracking, nothing sold.' },
+          { icon: 'bell-off' as const, text: 'Reminders never mention periods on your lock screen.' },
+          { icon: 'cloud-off' as const, text: 'Cloud backup and the AI assistant stay off unless you turn them on.' },
         ].map((p) => (
           <View key={p.icon} style={[styles.promise, { gap: space.md }]}>
             <Feather name={p.icon} size={18} color={colors.primary} style={{ marginTop: 2 }} />
@@ -313,6 +310,7 @@ export default function Onboarding() {
         <Notice tone="care" icon="alert-circle" title="Not contraception">
           {CONTRACEPTION_DISCLAIMER}
         </Notice>
+        <PrivacyPolicyLink />
       </View>
     </Screen>
   );

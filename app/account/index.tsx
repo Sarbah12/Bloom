@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Segmented, TextField } from '@/components/ui/Controls';
 import { EmptyState, Notice } from '@/components/ui/Feedback';
 import { ListGroup, ListRow } from '@/components/ui/ListRow';
+import { PrivacyPolicyLink } from '@/components/ui/PrivacyPolicyLink';
 import { Screen } from '@/components/ui/Screen';
 import { SocialSignIn } from '@/components/ui/SocialSignIn';
 import { Text } from '@/components/ui/Text';
@@ -291,6 +292,7 @@ function AuthForm({ reason }: { reason: Reason }) {
           }}
         />
       </View>
+      {mode === 'sign-up' ? <PrivacyPolicyLink /> : null}
     </Screen>
   );
 }

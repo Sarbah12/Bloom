@@ -8,7 +8,7 @@ import { MIN_TOUCH } from '@/theme/tokens';
 
 import { Text } from './Text';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'danger' | 'inverse';
+export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'danger' | 'inverse' | 'onHero';
 export type FeatherName = ComponentProps<typeof Feather>['name'];
 
 export interface ButtonProps {
@@ -52,6 +52,8 @@ export function Button({
     danger: { bg: colors.dangerSoft, pressed: colors.surfaceMuted, fg: colors.onDangerSoft, border: colors.dangerSoft },
     /** White pill for use on hero gradients. */
     inverse: { bg: colors.onHero, pressed: colors.onHeroMuted, fg: colors.heroStart, border: colors.onHero },
+    /** Outlined partner of `inverse` on hero cards. */
+    onHero: { bg: 'transparent', pressed: colors.heroEnd, fg: colors.onHero, border: colors.onHeroMuted },
   }[variant];
 
   return (

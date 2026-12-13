@@ -26,11 +26,7 @@ export default function Journal() {
       footer={<Button label="New entry" icon="plus" size="lg" fullWidth onPress={() => router.push('/journal/new')} />}
     >
       {entries.length === 0 ? (
-        <EmptyState
-          icon="book"
-          title="Nothing here yet"
-          body="Write about anything — how you're feeling, questions for your doctor, what helped this month."
-        />
+        <EmptyState icon="book" title="Nothing here yet" body="How you’re feeling, questions for your doctor, what helped this month." />
       ) : (
         <View style={{ gap: space.md }}>
           {entries.map((e) => (

@@ -67,7 +67,6 @@ export default function DueDate() {
       nav="back"
       eyebrow="Pregnancy"
       title="When is your baby due?"
-      subtitle="Choose the first day of your last period, or the due date your clinic gave you. You can change it later."
       testID="pregnancy-due-date"
       footer={<Button label="Save" size="lg" fullWidth disabled={!status} onPress={save} testID="pregnancy-due-save" />}
     >
@@ -102,7 +101,7 @@ export default function DueDate() {
       <View style={{ marginTop: space.xl }} accessibilityLiveRegion="polite">
         {status ? (
           <Notice tone="privacy" title={`Due ${formatDate(status.dueDate, 'long')}`}>
-            {`You are ${describeWeeks(status.week, status.day)} pregnant today. Your clinic’s scan date is the most accurate, so use that once you have it.`}
+            {`${describeWeeks(status.week, status.day)} pregnant today. Your clinic’s scan date is more accurate, so use it once you have it.`}
           </Notice>
         ) : selected ? (
           <Notice tone="care">That date doesn’t match a pregnancy of up to 42 weeks today. Please check it and try again.</Notice>

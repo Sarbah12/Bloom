@@ -13,12 +13,15 @@ export function QuickAction({
   label,
   onPress,
   active,
+  shade = 0,
   testID,
 }: {
   icon: FeatherName;
   label: string;
   onPress: () => void;
   active?: boolean;
+  /** Which of the theme's pinks fills the circle. */
+  shade?: 0 | 1 | 2 | 3;
   testID?: string;
 }) {
   const { colors, space } = useTheme();
@@ -28,10 +31,11 @@ export function QuickAction({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ selected: !!active }}
       style={({ pressed }) => [styles.item, { opacity: pressed ? 0.75 : 1, gap: space.sm }]}
     >
-      <View style={[styles.circle, { backgroundColor: active ? colors.primarySoft : colors.surfaceMuted }]}>
-        <Feather name={icon} size={22} color={active ? colors.onPrimarySoft : colors.ink} />
+      <View style={[styles.circle, { backgroundColor: active ? colors.primary : colors.pinks[shade] }]}>
+        <Feather name={icon} size={22} color={active ? colors.onPrimary : colors.onPinks} />
       </View>
       <Text variant="caption" align="center" numberOfLines={2} maxFontSizeMultiplier={1.3}>
         {label}
