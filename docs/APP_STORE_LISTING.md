@@ -71,6 +71,7 @@ If you're worried about your health, talk to a doctor or pharmacist.
 - Marketing: https://www.bloomfoundation.net/app
 - Privacy policy: https://www.bloomfoundation.net/bloom-privacy
 - Delete account (Google Play): https://www.bloomfoundation.net/bloom-delete-account
+- Terms of service: https://www.bloomfoundation.net/bloom-terms
 
 ## Other
 
