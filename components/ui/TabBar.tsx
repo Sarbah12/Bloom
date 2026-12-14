@@ -34,6 +34,9 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
         style={[
           styles.bar,
           {
+            width: '100%',
+            maxWidth: 520,
+            alignSelf: 'center',
             backgroundColor: colors.surface,
             borderRadius: radii.pill,
             padding: 6,

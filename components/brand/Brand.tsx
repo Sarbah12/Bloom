@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import Svg, { G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { usePageGutter } from '@/theme/layout';
 import { useTheme } from '@/theme/theme';
 
 import { DROP_WITH_CRESCENT, LEAF_LEFT, LEAF_RIGHT } from './logo-paths';
@@ -87,6 +88,7 @@ export function Wordmark({ height = 48, color }: { height?: number; color?: stri
 export function WaveFooter({ children, height = 220 }: { children: ReactNode; height?: number }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const gutter = usePageGutter();
   return (
     <View style={{ height: height + insets.bottom }}>
       <Svg width="100%" height={height} viewBox="0 0 375 220" preserveAspectRatio="none" style={{ position: 'absolute', top: 0 }}>
@@ -107,8 +109,8 @@ export function WaveFooter({ children, height = 220 }: { children: ReactNode; he
       <View
         style={{
           position: 'absolute',
-          left: 20,
-          right: 20,
+          left: gutter,
+          right: gutter,
           bottom: insets.bottom + 20,
         }}
       >

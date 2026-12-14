@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Dimensions, Keyboard, Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { usePageGutter } from '@/theme/layout';
 import { useTheme } from '@/theme/theme';
 import { MIN_TOUCH } from '@/theme/tokens';
 
@@ -62,6 +63,7 @@ export function Screen({
 }: ScreenProps) {
   const { colors, radii, space, elevation, scheme } = useTheme();
   const insets = useSafeAreaInsets();
+  const gutter = usePageGutter();
   const [keyboardUp, setKeyboardUp] = useState(false);
   // Lift the content by the keyboard's height above the bottom of the
   // display. Every screen, sheets included, reaches the bottom of the display.
@@ -122,8 +124,8 @@ export function Screen({
         // the space when the page is pulled down past its top.
         <View
           style={{
-            marginHorizontal: -space.gutter,
-            paddingHorizontal: space.gutter,
+            marginHorizontal: -gutter,
+            paddingHorizontal: gutter,
             marginTop: -OVERSCROLL,
             paddingTop: OVERSCROLL + (header ? space.lg : 0),
             paddingBottom: overlap ? space.huge : space.xs,
@@ -160,7 +162,7 @@ export function Screen({
     >
       {withTabBar ? <View style={[styles.statusBand, { height: insets.top, backgroundColor: colors.tintStart }]} /> : null}
       {nav ? (
-        <View style={[styles.nav, { paddingHorizontal: space.md, paddingTop: space.xs }]}>
+        <View style={[styles.nav, { paddingHorizontal: Math.max(space.md, gutter - space.sm), paddingTop: space.xs }]}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={nav === 'close' ? 'Close' : 'Back'}
@@ -195,19 +197,19 @@ export function Screen({
             style={styles.root}
             keyboardShouldPersistTaps={keyboardShouldPersistTaps}
             contentContainerStyle={{
-              paddingHorizontal: space.gutter,
+              paddingHorizontal: gutter,
               paddingBottom: footer ? space.xxl : insets.bottom + (withTabBar ? TAB_BAR_CLEARANCE : space.huge),
             }}
           >
             {body}
           </ScrollView>
         ) : (
-          <View style={[styles.root, { paddingHorizontal: space.gutter }]}>{body}</View>
+          <View style={[styles.root, { paddingHorizontal: gutter }]}>{body}</View>
         )}
         {footer ? (
           <View
             style={{
-              paddingHorizontal: space.gutter,
+              paddingHorizontal: gutter,
               paddingTop: space.md,
               paddingBottom: keyboardUp ? space.md : insets.bottom + space.lg,
               borderTopWidth: StyleSheet.hairlineWidth,

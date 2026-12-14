@@ -23,6 +23,7 @@ import { useToday } from '@/lib/data/today';
 import { formatDate } from '@/lib/format';
 import { cloudConfigured } from '@/lib/supabase/client';
 import { MIN_TOUCH } from '@/theme/tokens';
+import { usePageGutter } from '@/theme/layout';
 import { useTheme } from '@/theme/theme';
 
 const STEPS = ['welcome', 'period', 'cycle', 'goals', 'privacy'] as const;
@@ -31,6 +32,7 @@ type Step = (typeof STEPS)[number];
 export default function Onboarding() {
   const { actions, data } = useData();
   const { colors, space, radii } = useTheme();
+  const gutter = usePageGutter();
   const today = useToday();
   const insets = useSafeAreaInsets();
   const [step, setStep] = useState<Step>('welcome');
@@ -86,7 +88,7 @@ export default function Onboarding() {
   if (step === 'welcome') {
     return (
       <View testID="onboarding-welcome" style={[styles.flex, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-        <ScrollView contentContainerStyle={{ paddingHorizontal: space.gutter, paddingTop: space.xl, paddingBottom: space.xl }}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: gutter, paddingTop: space.xl, paddingBottom: space.xl }}>
           <View style={{ alignItems: 'center', marginBottom: space.xxl }}>
             <BloomBadge size={72} />
             <View style={{ marginTop: space.md }}>

@@ -2,17 +2,18 @@
   "expo": {
     "name": "Bloom",
     "slug": "bloom",
-    "version": "1.0.0",
-    "orientation": "portrait",
+    "version": "1.0.1",
+    "orientation": "default",
     "scheme": "bloom",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "backgroundColor": "#FCF7F8",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
+      "requireFullScreen": false,
       "bundleIdentifier": "com.sarbah.bloom",
       "usesAppleSignIn": true,
-      "buildNumber": "12",
+      "buildNumber": "13",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSFaceIDUsageDescription": "Bloom uses Face ID to keep your health records locked.",
