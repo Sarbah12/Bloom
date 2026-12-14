@@ -13,7 +13,7 @@
       "requireFullScreen": false,
       "bundleIdentifier": "com.sarbah.bloom",
       "usesAppleSignIn": true,
-      "buildNumber": "13",
+      "buildNumber": "14",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSFaceIDUsageDescription": "Bloom uses Face ID to keep your health records locked.",

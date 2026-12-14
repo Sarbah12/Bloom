@@ -1,10 +1,20 @@
 import Feather from '@expo/vector-icons/Feather';
 import { router } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Dimensions, Keyboard, Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewProps } from 'react-native';
+import {
+  Dimensions,
+  Keyboard,
+  useWindowDimensions,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ScrollViewProps,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { usePageGutter } from '@/theme/layout';
+import { gutterFor } from '@/theme/layout';
 import { useTheme } from '@/theme/theme';
 import { MIN_TOUCH } from '@/theme/tokens';
 
@@ -63,7 +73,10 @@ export function Screen({
 }: ScreenProps) {
   const { colors, radii, space, elevation, scheme } = useTheme();
   const insets = useSafeAreaInsets();
-  const gutter = usePageGutter();
+  // Measure the screen's own width: a sheet on iPad is narrower than the window.
+  const windowWidth = useWindowDimensions().width;
+  const [width, setWidth] = useState<number | null>(null);
+  const gutter = gutterFor(width ?? windowWidth);
   const [keyboardUp, setKeyboardUp] = useState(false);
   // Lift the content by the keyboard's height above the bottom of the
   // display. Every screen, sheets included, reaches the bottom of the display.
@@ -155,6 +168,7 @@ export function Screen({
   return (
     <View
       testID={testID}
+      onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))}
       style={[
         styles.root,
         { backgroundColor: colors.background, paddingTop: nav === 'close' && Platform.OS === 'ios' ? space.md : insets.top },

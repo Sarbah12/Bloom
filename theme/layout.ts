@@ -13,6 +13,10 @@ export const MAX_CONTENT_WIDTH = 640;
  * Stage Manager as the window is resized.
  */
 export function usePageGutter(): number {
-  const { width } = useWindowDimensions();
+  return gutterFor(useWindowDimensions().width);
+}
+
+/** The page margin for a container of the given width (for sheets, which are narrower than the window). */
+export function gutterFor(width: number): number {
   return Math.max(space.gutter, Math.round((width - MAX_CONTENT_WIDTH) / 2));
 }
