@@ -3,7 +3,7 @@
     "name": "Bloom",
     "slug": "bloom",
     "version": "1.0.1",
-    "orientation": "default",
+    "orientation": "portrait",
     "scheme": "bloom",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -13,9 +13,16 @@
       "requireFullScreen": false,
       "bundleIdentifier": "com.sarbah.bloom",
       "usesAppleSignIn": true,
-      "buildNumber": "14",
+      "buildNumber": "15",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
+        "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationPortraitUpsideDown",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
         "NSFaceIDUsageDescription": "Bloom uses Face ID to keep your health records locked.",
         "NSHealthShareUsageDescription": "Bloom can bring period days that other apps or your Apple Watch saved to Health into your Bloom calendar, only when you tap Import.",
         "NSHealthUpdateUsageDescription": "Bloom adds the periods, symptoms and measurements you log to Apple Health, if you turn this on in Profile."
