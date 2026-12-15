@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { gutterFor } from '@/theme/layout';
+import { gutterFor, useWideLayout } from '@/theme/layout';
 import { useTheme } from '@/theme/theme';
 import { MIN_TOUCH } from '@/theme/tokens';
 
@@ -76,7 +76,8 @@ export function Screen({
   // Measure the screen's own width: a sheet on iPad is narrower than the window.
   const windowWidth = useWindowDimensions().width;
   const [width, setWidth] = useState<number | null>(null);
-  const gutter = gutterFor(width ?? windowWidth);
+  const wide = useWideLayout();
+  const gutter = gutterFor(width ?? windowWidth, wide);
   const [keyboardUp, setKeyboardUp] = useState(false);
   // Lift the content by the keyboard's height above the bottom of the
   // display. Every screen, sheets included, reaches the bottom of the display.

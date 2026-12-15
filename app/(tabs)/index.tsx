@@ -24,6 +24,7 @@ import { usePartnerLinks } from '@/lib/supabase/partner';
 import { missedPills, packDay, packSpec } from '@/lib/data/pill';
 import { useCycle, useData } from '@/lib/data/store';
 import { formatDate, formatRange, greeting } from '@/lib/format';
+import { useWideLayout } from '@/theme/layout';
 import { useTheme } from '@/theme/theme';
 import { MIN_TOUCH } from '@/theme/tokens';
 import { useLargeText } from '@/lib/ui/useLargeText';
@@ -100,8 +101,10 @@ export default function Home() {
 
   const loggedToday = [...(todayLog?.symptoms.map(symptomLabel) ?? []), ...(todayLog?.moods.map(moodLabel) ?? [])];
 
-  const quick = (
-    <Card style={{ marginTop: space.lg }}>
+  // On a wide window (an iPad held sideways) some cards sit side by side.
+  const wide = useWideLayout();
+  const quickCard = (beside: boolean) => (
+    <Card style={beside ? styles.flex : { marginTop: space.lg }}>
       <Text variant="title3">{todayLog ? 'Today’s check-in' : 'How are you today?'}</Text>
       <Text variant="callout" tone="muted" numberOfLines={2} style={{ marginTop: 2, marginBottom: space.lg }}>
         {loggedToday.length ? loggedToday.join(', ') : 'A quick check-in helps Bloom learn your cycle.'}
@@ -121,6 +124,7 @@ export default function Home() {
       />
     </Card>
   );
+  const quick = quickCard(false);
 
   if (!analysis.hasHistory) {
     return (
@@ -273,63 +277,65 @@ export default function Home() {
       )}
       {pregnancy ? null : <JourneyCard style={{ marginTop: space.lg }} />}
 
-      <GradientCard variant="tint" style={{ marginTop: space.lg }}>
-        <View style={[styles.rowBetween, { marginBottom: space.lg, gap: space.sm }]}>
-          <Text variant="title3" style={styles.flex}>
-            Where you are
-          </Text>
-          <Pressable
-            onPress={() => router.push('/(tabs)/insights')}
-            accessibilityRole="button"
-            accessibilityLabel="See insights"
-            hitSlop={8}
-            style={[styles.smallPill, { backgroundColor: colors.surface, borderRadius: radii.pill }]}
-          >
-            <Text variant="caption" maxFontSizeMultiplier={1.3}>
-              Insights
+      <View style={wide ? [styles.wideRow, { marginTop: space.lg, gap: space.lg }] : undefined}>
+        <GradientCard variant="tint" style={wide ? styles.flex : { marginTop: space.lg }}>
+          <View style={[styles.rowBetween, { marginBottom: space.lg, gap: space.sm }]}>
+            <Text variant="title3" style={styles.flex}>
+              Where you are
             </Text>
-            <Feather name="chevron-right" size={14} color={colors.ink} />
-          </Pressable>
-        </View>
-        <View style={largeText ? { gap: space.md } : styles.statsRow}>
-          {overview.map((o, i) => (
-            <View
-              key={o.label}
-              accessible
-              accessibilityLabel={`${o.label}: ${o.value}, ${o.sub}`}
-              style={[
-                styles.stat,
-                i > 0 && !largeText
-                  ? { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.borderStrong, paddingLeft: space.md }
-                  : null,
-                i > 0 && largeText
-                  ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.borderStrong, paddingTop: space.md }
-                  : null,
-              ]}
+            <Pressable
+              onPress={() => router.push('/(tabs)/insights')}
+              accessibilityRole="button"
+              accessibilityLabel="See insights"
+              hitSlop={8}
+              style={[styles.smallPill, { backgroundColor: colors.surface, borderRadius: radii.pill }]}
             >
-              <Text variant="caption" tone="muted">
-                {o.label}
+              <Text variant="caption" maxFontSizeMultiplier={1.3}>
+                Insights
               </Text>
-              <View style={[styles.numberRow, { marginTop: space.sm, alignItems: 'center' }]}>
-                {o.dot ? <View style={[styles.dot, { backgroundColor: o.dot }]} /> : null}
-                <Text variant="title2" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={styles.shrink}>
-                  {o.value}
+              <Feather name="chevron-right" size={14} color={colors.ink} />
+            </Pressable>
+          </View>
+          <View style={largeText ? { gap: space.md } : styles.statsRow}>
+            {overview.map((o, i) => (
+              <View
+                key={o.label}
+                accessible
+                accessibilityLabel={`${o.label}: ${o.value}, ${o.sub}`}
+                style={[
+                  styles.stat,
+                  i > 0 && !largeText
+                    ? { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.borderStrong, paddingLeft: space.md }
+                    : null,
+                  i > 0 && largeText
+                    ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.borderStrong, paddingTop: space.md }
+                    : null,
+                ]}
+              >
+                <Text variant="caption" tone="muted">
+                  {o.label}
+                </Text>
+                <View style={[styles.numberRow, { marginTop: space.sm, alignItems: 'center' }]}>
+                  {o.dot ? <View style={[styles.dot, { backgroundColor: o.dot }]} /> : null}
+                  <Text variant="title2" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={styles.shrink}>
+                    {o.value}
+                  </Text>
+                </View>
+                <Text variant="caption" tone="muted">
+                  {o.sub}
                 </Text>
               </View>
-              <Text variant="caption" tone="muted">
-                {o.sub}
-              </Text>
-            </View>
-          ))}
-        </View>
-        <Text variant="callout" style={{ marginTop: space.lg }}>
-          {status.phase
-            ? PHASES[status.phase].feel
-            : 'This cycle is running longer than your average, so Bloom isn’t estimating a phase.'}
-        </Text>
-      </GradientCard>
+            ))}
+          </View>
+          <Text variant="callout" style={{ marginTop: space.lg }}>
+            {status.phase
+              ? PHASES[status.phase].feel
+              : 'This cycle is running longer than your average, so Bloom isn’t estimating a phase.'}
+          </Text>
+        </GradientCard>
 
-      {quick}
+        {quickCard(wide)}
+      </View>
 
       {seeing.length ? (
         <GradientCard
@@ -509,6 +515,7 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
+  wideRow: { flexDirection: 'row', alignItems: 'stretch' },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   avatar: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   bell: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, alignItems: 'center', justifyContent: 'center' },
