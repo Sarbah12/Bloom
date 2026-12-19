@@ -30,7 +30,16 @@ import { MIN_TOUCH } from '@/theme/tokens';
 import { useLargeText } from '@/lib/ui/useLargeText';
 
 function Header({ name }: { name?: string }) {
+  const { actions } = useData();
   const { colors, space, elevation, scheme } = useTheme();
+  const other = scheme === 'dark' ? 'light' : 'dark';
+  const circle = {
+    backgroundColor: colors.surface,
+    shadowColor: colors.shadow,
+    borderWidth: scheme === 'dark' ? 1 : 0,
+    borderColor: colors.border,
+    ...elevation.card,
+  };
   return (
     <View>
       <View style={styles.headerRow}>
@@ -43,23 +52,25 @@ function Header({ name }: { name?: string }) {
             <Feather name="user" size={22} color={colors.onPrimarySoft} />
           )}
         </View>
-        <Pressable
-          onPress={() => router.push('/settings/reminders')}
-          accessibilityRole="button"
-          accessibilityLabel="Reminders"
-          style={[
-            styles.bell,
-            {
-              backgroundColor: colors.surface,
-              shadowColor: colors.shadow,
-              borderWidth: scheme === 'dark' ? 1 : 0,
-              borderColor: colors.border,
-              ...elevation.card,
-            },
-          ]}
-        >
-          <Feather name="bell" size={20} color={colors.ink} />
-        </Pressable>
+        <View style={[styles.headerActions, { gap: space.md }]}>
+          <Pressable
+            onPress={() => actions.updatePreferences({ appearance: other })}
+            accessibilityRole="button"
+            accessibilityLabel={`Switch to ${other} mode`}
+            testID="toggle-appearance"
+            style={[styles.bell, circle]}
+          >
+            <Feather name={scheme === 'dark' ? 'sun' : 'moon'} size={20} color={colors.ink} />
+          </Pressable>
+          <Pressable
+            onPress={() => router.push('/settings/reminders')}
+            accessibilityRole="button"
+            accessibilityLabel="Reminders"
+            style={[styles.bell, circle]}
+          >
+            <Feather name="bell" size={20} color={colors.ink} />
+          </Pressable>
+        </View>
       </View>
       {name ? (
         <Text variant="callout" tone="muted" style={{ marginTop: space.lg }}>
@@ -516,6 +527,7 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   wideRow: { flexDirection: 'row', alignItems: 'stretch' },
+  headerActions: { flexDirection: 'row' },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   avatar: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   bell: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2, alignItems: 'center', justifyContent: 'center' },
