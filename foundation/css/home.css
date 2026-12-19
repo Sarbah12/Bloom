@@ -79,9 +79,9 @@
 
 /* Home motion */
 @media (prefers-reduced-motion: no-preference) {
-  .hero > .badge, .hero > h1, .hero > .lead, .hero > .panel, .hero > .strip { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero > .badge, .hero > h1, .hero > .lead, .hero > #download, .hero > .panel, .hero > .strip { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
   .hero > h1 { animation-delay: .08s; }
-  .hero > .lead { animation-delay: .18s; }
+  .hero > .lead, .hero > #download { animation-delay: .18s; }
   .hero > .panel { animation: pop .9s cubic-bezier(.2, .7, .2, 1) .3s both; }
   .hero > .strip { animation-delay: .45s; }
   .hero h1 em { display: inline-block; background: linear-gradient(90deg, var(--accent), var(--glow), var(--accent)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out infinite; }
