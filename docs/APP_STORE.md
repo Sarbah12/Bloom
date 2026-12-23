@@ -85,3 +85,10 @@ iPhone 6.9″ (1320 × 2868) is required; Apple scales it for smaller phones.
 Suggested set: Home (hero card), Calendar, Insights (cycle history + What's
 changed), Check-in, Cramp relief, Doctor visit report, the widget on the home
 screen. Use the sample data, not a real person's.
+
+**Next update (after 1.0.1):** replace the six old-design iPhone screenshots
+(`store/screenshots/01-welcome.png` to `06-privacy.png`, still on the listing)
+with the seven new-design ones in `store/screenshots/iphone-new/`, in this
+order: 01-welcome, 02-home, 03-calendar, 04-relief, 05-assistant, 06-privacy,
+07-pregnancy. They were taken from build 16 at 1320 × 2868. The 13-inch iPad
+set in `store/screenshots/ipad-13/` is already on the listing.
